@@ -3181,79 +3181,53 @@ h2.news-entry-title {
 }
 
 /* ============================================
-   Get the apps: Marketplace panel on the Jira suite pages
+   Get the apps: one row of Marketplace links on the Jira suite pages
    ============================================ */
 .get-apps {
-    margin-top: 2rem;
-    padding: 1.75rem;
-    background: var(--color-sand-light);
-    border: 1px solid var(--border-subtle);
-    border-left: 4px solid var(--color-rose);
-    border-radius: 8px;
+    margin-top: 1.75rem;
 }
-.get-apps .get-apps__title {
-    font-family: var(--font-body);
-    font-size: 1.35rem;
+.get-apps__label {
+    font-size: 0.85rem;
     font-weight: 600;
-    color: var(--text-primary);
-    margin: 0 0 0.35rem;
-}
-.get-apps .get-apps__lead {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--text-secondary);
-    margin: 0 0 1.5rem;
+    margin-bottom: 0.6rem;
 }
-.get-apps__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-}
-.get-apps__tile {
+.get-apps__row {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 0.6rem;
-    padding: 1.25rem;
+}
+.get-apps__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.5rem;
     background: var(--surface-elevated);
     border: 1px solid var(--border-subtle);
-    border-radius: 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
     color: var(--text-primary);
-    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
 }
-.get-apps__tile:hover,
-.get-apps__tile:focus-visible {
+.get-apps__chip img {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+}
+.get-apps__chip:hover,
+.get-apps__chip:focus-visible {
     border-color: var(--color-rose);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(26, 28, 30, 0.08);
+    background: var(--color-sand-light);
 }
-.get-apps__head {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-}
-.get-apps__head img {
-    width: 32px;
-    height: 32px;
-}
-.get-apps__name {
-    font-weight: 600;
-    font-size: 1.05rem;
-}
-.get-apps__desc {
-    flex: 1;
-    font-size: 0.92rem;
-    line-height: 1.5;
+.get-apps__chip--all {
+    padding-left: 0.9rem;
+    font-weight: 500;
     color: var(--text-secondary);
-    margin: 0;
 }
-.get-apps__go {
-    font-size: 0.92rem;
-    font-weight: 600;
+.get-apps__arrow {
+    font-size: 0.8rem;
     color: var(--color-rose);
-}
-.get-apps .get-apps__all {
-    margin: 1.5rem 0 0;
-}
-@media (max-width: 600px) {
-    .get-apps {
-        padding: 1.25rem 1rem;
-    }
 }
