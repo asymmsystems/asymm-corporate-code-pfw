@@ -3179,3 +3179,55 @@ h2.news-entry-title {
         text-align: left;
     }
 }
+
+/* ============================================
+   Get the apps: one row of Marketplace links on the Jira suite pages
+   ============================================ */
+.get-apps {
+    margin-top: 1.75rem;
+}
+.get-apps__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+}
+.get-apps__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+.get-apps__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.5rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.get-apps__chip img {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+}
+.get-apps__chip:hover,
+.get-apps__chip:focus-visible {
+    border-color: var(--color-rose);
+    background: var(--color-sand-light);
+}
+.get-apps__chip--all {
+    padding-left: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+.get-apps__arrow {
+    font-size: 0.8rem;
+    color: var(--color-rose);
+}
