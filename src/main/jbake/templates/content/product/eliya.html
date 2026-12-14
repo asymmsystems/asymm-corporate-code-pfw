@@ -38,11 +38,11 @@
             <@renderProductCard
                 icon="fa-solid fa-cube"
                 title="Conservative Engineering"
-                text="Eliya tracks the upstream OpenJDK source tree (<code>openjdk/jdk25u</code>) exactly, preserving API semantics. The upstream OpenJDK 25 source passes the Java SE 25 TCK; an independent TCK run of the Eliya binary itself is a Phase 2 deliverable. It is a hardened build, not a diverging fork." />
+                text="Eliya is built from OpenJDK 25 with Asymm changes to the runtime. Asymm has published no Java SE 25 TCK result for the Eliya 25.0.3 binary. Test your application on the exact build before migration." />
             <@renderProductCard
                 icon="fa-solid fa-clock-rotate-left"
                 title="Operational Cadence"
-                text="Security requires velocity. Eliya ships quarterly Critical Patch Updates within two weeks of each upstream OpenJDK release. Critical CVEs target one-week turnaround. GPLv2 with Classpath Exception, same licence as upstream." />
+                text="The quarterly update target is 14 days after upstream. Critical out-of-cycle patches have a 1-week target. The lifecycle page records the July and October misses." />
         </div>
     </div>
 </section>
@@ -98,10 +98,9 @@
                     <li>A diagnostic CLI on every install: <code>asymm eliya info</code> and
                         <code>asymm eliya doctor</code> for fast triage. Diagnostic directory
                         pre-created and writable by the running user.</li>
-                    <li>Quarterly upstream sync within two weeks of every OpenJDK CPU; one-week
+                    <li>Quarterly update target of 14 days after upstream; one-week
                         target for out-of-cycle critical CVEs.</li>
-                    <li>TCK posture: the upstream OpenJDK&nbsp;25 source passes the Java&nbsp;SE&nbsp;25 TCK;
-                        an independent TCK run of the Eliya binary is a Phase&nbsp;2 deliverable.</li>
+                    <li>Asymm has published no Java SE 25 TCK result for the Eliya 25.0.3 binary. Test your application on the exact build before migration.</li>
                     <li>Compliance-conscious by design: local execution only, no SaaS dependencies,
                         no telemetry, no phone-home. Diagnostic data stays on your hardware.</li>
                     <li>Coexists with your existing APM. JVM forensic capture (HPROF heap dumps,
@@ -111,7 +110,7 @@
                         <a href="/research/jvm-forensics-vs-apm.html" class="org-link org-link--inline org-link--internal">JVM forensics vs APM</a>
                         for the architectural distinction.</li>
                     <li>Phased roadmap with named deliverables: FIPS&nbsp;140-3 variant
-                        (Bouncy Castle FIPS, CMVP cert #4943, sunset 2027-01-16) and bundled diagnostic tooling
+                        (planned Bouncy Castle provider) and bundled diagnostic tooling
                         (Eclipse&nbsp;MAT headless, async-profiler) in Phase&nbsp;2;
                         <a href="/product/forensics.html" class="org-link org-link--inline org-link--internal">Asymm Forensics</a>
                         cross-correlation platform in Phase&nbsp;3; compliance-aligned profiles
@@ -123,27 +122,14 @@
                 </ul>
             </div>
             <div class="diff-grid__col diff-grid__col--keep">
-                <h3 class="diff-grid__heading">What stays exactly upstream</h3>
+                <h3 class="diff-grid__heading">What to check against upstream</h3>
                 <ul class="diff-grid__list">
                     <li>GC selection: JDK&nbsp;25 ergonomics decide; Eliya does not pick a
                         collector or set <code>MaxGCPauseMillis</code>.</li>
-                    <li>JIT, class loader, module system: identical bytes, identical
-                        behaviour.</li>
-                    <li><code>java.security</code> in the standard build is bit-identical to
-                        upstream JDK&nbsp;25. SSLv3 / TLS&nbsp;1.0 / TLS&nbsp;1.1 disabled, weak
-                        ciphers blocked, NIST-aligned key sizes: these are upstream
-                        defaults. Eliya does not duplicate them as &ldquo;hardening&rdquo; because
-                        performative duplication is dishonest. The file is bit-identical to
-                        upstream, verifiable with <code>diff</code>. Compliance-aligned
-                        profiles (PCI&nbsp;DSS, HIPAA, SOX) are a Phase&nbsp;4 deliverable,
-                        demand-gated by customer signal.</li>
-                    <li>SunJCE provider order in the standard build. The Phase&nbsp;2 FIPS
-                        variant is a separate artifact (<code>eliya-25-fips.tar.gz</code>) with
-                        Bouncy Castle FIPS pre-installed; FIPS is not a configuration toggle on
-                        the standard build.</li>
-                    <li>Java APIs, standard library, runtime semantics: built from the
-                        same source tree (<code>openjdk/jdk25u</code>). If your application runs
-                        on upstream OpenJDK&nbsp;25, it runs on Eliya unchanged.</li>
+                    <li>Check JIT, class loading and module behavior with your application when changing runtimes.</li>
+                    <li>To check security configuration, compare <code>conf/security/java.security</code> on the exact Eliya and upstream builds you deploy. Record any local overrides.</li>
+                    <li>A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced. See the <a href="/product/eliya/fips.html">provider validation scope</a>.</li>
+                    <li>For migration, verify Java API behavior with your application on the published Eliya build.</li>
                     <li>GPLv2 with Classpath Exception, same licence as upstream OpenJDK.</li>
                 </ul>
             </div>
@@ -164,7 +150,7 @@
         <@renderSectionIntro
             kicker="Quick start"
             title="Install and activate observability"
-            text="Install paths for every deployment shape. Docker image (multi-arch) is ready now; tar.gz, DEB, and RPM packages download from GitHub Releases today; the hosted apt/yum repositories target Q4 2026; SDKman for developer machines is in submission (target Q2 2026)." />
+            text="Linux x64 and aarch64 archives, DEBs and RPMs are listed on GitHub Releases. Download the package for your platform and verify the published checksum." />
 
         <div style="max-width: 720px; margin-top: 2rem;">
             <p class="code-comment"># Run on Docker (multi-arch image)</p>
@@ -173,8 +159,6 @@
             <p class="code-comment"># Download directly from GitHub Releases (bare-metal Linux)</p>
             <@renderInlineTerminal command=eliyaCurlCommand max_width="100%" />
 
-            <p class="code-comment"># Developer machines: SDKman registration in progress (target Q2 2026)</p>
-            <@renderInlineTerminal command="sdk install java ${eliyaSdkmanId}" max_width="100%" copyable=false />
 
             <p class="code-comment"># Activate operational-readiness defaults (Phase 1)</p>
             <@renderInlineTerminal command="java -XX:EliyaProfile=Production -jar your-app.jar" max_width="100%" />
@@ -198,7 +182,7 @@
         <@renderSectionIntro
             kicker="Roadmap"
             title="Phase roadmap"
-            text="Four phases. Phase 1 ships today; Phase 2 (target H2 2026) and Phase 3 are planned; Phase 4 compliance profiles are demand-gated, shipping when customer signups indicate concrete need. Signups are a demand signal that helps set priority. Full trajectory and demand-gating mechanics: <a href=\"/product/eliya/roadmap.html\" class=\"org-link org-link--inline org-link--internal\">roadmap page</a>." />
+            text="Four phases. Phase 1 ships today; Phase 2 (release date unannounced) and Phase 3 are planned; Phase 4 compliance profiles are demand-gated, shipping when customer signups indicate concrete need. Signups are a demand signal that helps set priority. Full trajectory and demand-gating mechanics: <a href=\"/product/eliya/roadmap.html\" class=\"org-link org-link--inline org-link--internal\">roadmap page</a>." />
 
         <div style="margin-top: 3rem;">
         <#assign roadmapHeaders = ["Phase", "What ships", "When", "Status", "Get notified"]>
@@ -212,8 +196,8 @@
             ],
             [
                 "Phase 2",
-                "Bundled diagnostic tools (Eclipse MAT headless, async-profiler), FIPS variant build (Bouncy Castle FIPS, CMVP cert #4943, sunset 2027-01-16), <code>.deb</code> / <code>.rpm</code> packages, hosted apt/yum repositories, macOS aarch64 binary (demand-gated), expanded <code>asymm eliya</code> CLI surface",
-                "Target H2 2026",
+                "Bundled diagnostic tools (Eclipse MAT headless, async-profiler), FIPS variant build (planned Bouncy Castle provider), <code>.deb</code> / <code>.rpm</code> packages, hosted apt/yum repositories, macOS aarch64 binary (demand-gated), expanded <code>asymm eliya</code> CLI surface",
+                "No release date announced",
                 "Planned",
                 "<a href=\"/product/eliya/downloads.html#waitlist\" class=\"org-link org-link--inline org-link--internal\">Notify me about Phase 2 deliverables</a>"
             ],

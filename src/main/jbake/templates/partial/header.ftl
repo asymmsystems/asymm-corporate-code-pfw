@@ -9,7 +9,7 @@
     og_image    filename under /images/ for the social card (else og-image.png)
     og_type     open-graph type override (else "article" for posts, "website")
 -->
-<#assign siteDefaultDesc = "Asymm Systems builds Organization-as-Code: verify conformance to industry specifications at build time, not after deployment. Compliance-by-Compilation.">
+<#assign siteDefaultDesc = "Asymm Systems publishes Eliya JDK and Jira Cloud apps. Its Organization-as-Code research asks which rules a software build can check.">
 <#if (content.seo_title)??>
   <#assign metaTitle = content.seo_title>
 <#elseif (content.title)??>

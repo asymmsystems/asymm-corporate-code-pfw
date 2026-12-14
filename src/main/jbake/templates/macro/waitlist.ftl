@@ -5,7 +5,7 @@
         formspree_url="https://formspree.io/f/xxxxxxxx"
         product_tag="forensics-local"
         heading="Get notified when Asymm Forensics is available"
-        body="Asymm Forensics — the JVM diagnostic forensics platform — is in active development. Join the early access list."
+        body="Register interest in future JVM diagnostics."
         submit_label="Get notified at launch" />
 
     Uses the sitewide .form-group / .form-control / .form-submit pattern
@@ -13,7 +13,7 @@
     identically across the site. No inline styles.
 -->
 
-<#macro renderWaitlistForm formspree_url product_tag heading body submit_label="Get notified" product_label=""><#local label = product_label?has_content?then(product_label, product_tag)>
+<#macro renderWaitlistForm formspree_url product_tag heading body submit_label="Get notified" product_label="" updates="product-launch notifications and quarterly progress updates"><#local label = product_label?has_content?then(product_label, product_tag)>
 <div class="waitlist-form callout-box">
     <h3>${heading}</h3>
     <p>${body}</p>
@@ -45,7 +45,7 @@
         <div class="form-group checkbox-group">
             <input type="checkbox" id="waitlist-consent-${product_tag}" name="consent" required>
             <label for="waitlist-consent-${product_tag}" class="checkbox-label">
-                I agree to receive product-launch notifications and quarterly progress updates
+                I agree to receive ${updates}
                 about ${label}. I understand I can unsubscribe at any time via the link
                 in every email.
             </label>

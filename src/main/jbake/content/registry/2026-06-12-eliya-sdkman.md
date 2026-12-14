@@ -1,17 +1,13 @@
-title=Eliya is coming to SDKMAN
+title=Installing Eliya and the status of SDKMAN!
 date=2026-06-12
 type=post
 status=published
 kicker=Project Milestone
-description=Eliya's SDKMAN vendor registration is in progress. Once it lands, installing Eliya is a single command.
+description=Direct Linux packages and the current status of SDKMAN! registration.
 ~~~~~~
 
-We want installing Eliya to be a single command, and for most developers that means SDKMAN. Our vendor registration is in progress: sdkman-db-migrations [PR #783](https://github.com/sdkman/sdkman-db-migrations/pull/783). Once it merges and our credentials are issued, this works on any shell with SDKMAN installed:
+Updated 15th December 2026. The [25.0.3 release](https://github.com/asymmsystems/eliya-jdk/releases/tag/eliya-jdk-25.0.3) offers Linux archives, DEBs and RPMs for x64 and aarch64. Verify the published signed checksums before installation.
 
-<div class="inline-terminal" style="margin: 2rem 0; background: var(--color-base); padding: 1rem; border: 1px dashed var(--border-normal); border-radius: 4px; font-family: var(--font-code); font-size: 0.9rem;">
-    <code>sdk install java 25.0.3-eliya</code>
-</div>
+[SDKMAN! registration PR 783](https://github.com/sdkman/sdkman-db-migrations/pull/783) closed without merging on 11th June 2026. [Foojay Disco issue 156](https://github.com/foojayio/discoapi/issues/156) tracks catalog inclusion. On 15th December, Disco listed 8 Linux packages for 25.0.3. The production SDKMAN! Linux x64 and ARM64 catalogs did not list Eliya on that date.
 
-Until then, install Eliya directly from the [downloads page](/product/eliya/downloads.html) (tar.gz, `.deb`, `.rpm`, or the multi-arch Docker image) and use `update-alternatives` for side-by-side coexistence with your current JDK. We'll post here when registration is live.
-
-<a href="/registry.html" class="org-link org-link--inline org-link--internal org-link--back">Back to Registry</a>
+[Linux installation guide](/product/eliya/user-guide/install-linux.html)

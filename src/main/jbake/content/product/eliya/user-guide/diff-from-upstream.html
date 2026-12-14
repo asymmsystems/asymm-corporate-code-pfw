@@ -140,26 +140,19 @@ status=published
         <code>diff $JAVA_HOME/conf/security/java.security &lt;upstream-jdk-25&gt;/conf/security/java.security</code>
         <span class="copy-btn" aria-hidden="true">Copy</span>
     </button>
-    <p>The command produces no output; the files are byte-identical to upstream OpenJDK 25.</p>
+    <p>Compare the files from the exact two builds you are evaluating. No output means those two files match.</p>
 
 
     <h3>Roadmap differences (planned)</h3>
     <p>Items planned that will add to this diff:</p>
     <ol>
-        <li><strong>FIPS-validated variant build</strong> (<code>eliya-25-fips.tar.gz</code>):
-            separate artifact with a FIPS-validated provider pre-installed and
-            registered. Standard <code>eliya-25.tar.gz</code> continues with SunJCE. Provider
-            choice (Bouncy Castle FIPS or alternative) is locked when the variant ships.</li>
+        <li>A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced.</li>
         <li><strong>Bundled diagnostic tooling</strong>: Eclipse MAT (headless,
             EPL 2.0) and async-profiler (Apache 2.0) bundled at
             <code>${JAVA_HOME}/lib/</code>.</li>
         <li><strong><code>asymm eliya</code> CLI subcommands</strong>: wrappers
             around bundled tools and <code>jcmd</code> operations.</li>
-        <li><strong>TCK conformance</strong>: a planned run of the Java SE 25 TCK against the
-            Eliya binary itself under the OpenJDK Community TCK License Agreement (OCTLA).
-            Today's binaries are built from upstream OpenJDK 25 source (which passes the TCK).
-            TCK conformance is a property of a specific built binary, not of the source: this
-            planned run establishes the Eliya binary's own conformance.</li>
+        <li>Asymm has published no Java SE 25 TCK result for the Eliya 25.0.3 binary. Test your application on the exact build before migration.</li>
         <li><strong>Layer 1 capability flag carve-out</strong>: seven new
             capability flags in <code>globals.hpp</code>:
             <code>UseEliyaObservability</code>, <code>UseEliyaDiagnostics</code>,

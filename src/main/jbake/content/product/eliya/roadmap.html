@@ -34,8 +34,8 @@ status=published
             </tr>
             <tr>
                 <td>Phase 2</td>
-                <td>target H2 2026</td>
-                <td>Bundled Eclipse MAT (headless) + async-profiler; FIPS-validated variant (<code>eliya-jdk-fips</code>); macOS aarch64; hosted apt/yum repositories; <code>asymm</code> CLI subcommands</td>
+                <td>No release date announced</td>
+                <td>Bundled Eclipse MAT (headless) + async-profiler; planned Bouncy Castle provider variant; macOS aarch64; hosted apt/yum repositories; <code>asymm</code> CLI subcommands</td>
                 <td>Planned</td>
             </tr>
             <tr>
@@ -78,7 +78,7 @@ status=published
 
     <h3 style="margin-top: 3rem">Phase 2: bundled tooling + FIPS variant</h3>
     <p>Phase 2 expands the JDK distribution with diagnostic tools and procurement-relevant variants.
-        Target H2 2026, once Phase 2 ships.</p>
+        No release date has been announced.</p>
 
     <h4 style="margin-top: 1.5rem">Bundled diagnostic tooling</h4>
     <p><strong>No other major OpenJDK distribution bundles Eclipse MAT or async-profiler in the JDK
@@ -101,15 +101,8 @@ status=published
             stays out of the default install.</li>
     </ul>
 
-    <h4 style="margin-top: 1.5rem">FIPS-validated variant</h4>
-    <p>Separate artifact (<code>eliya-jdk-fips</code>) with the <strong>Bouncy Castle FIPS provider
-        (CMVP cert&nbsp;#4943, sunset 2027-01-16)</strong> preinstalled and registered, with
-        <code>java.security</code> configured for FIPS-mode operation. It is targeted within the
-        Phase 2 window. Addresses procurement
-        requirements for FedRAMP, FISMA, and other federal-aligned frameworks. FIPS variants
-        carry additional CPU lag versus non-FIPS because of CMVP recertification; target one
-        CPU cycle behind standard Eliya. Eliya 25.0.6 (Q1 2027 CPU) transitions to the next
-        BC-FJA cert generation before #4943 sunsets.</p>
+    <h4 style="margin-top: 1.5rem">Planned provider variant</h4>
+    <p>A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced. See the <a href="/product/eliya/fips.html">provider validation scope</a>.</p>
 
     <h4 style="margin-top: 1.5rem">Platform expansion</h4>
     <ul>

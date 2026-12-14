@@ -3,10 +3,7 @@
 <header class="page-header">
     <span class="section-kicker">User guide</span>
     <h1>Reproducibility</h1>
-    <p style="max-width: 70ch">Eliya is built reproducibly. Every release is verified
-        bit-identical across multiple independent runs on both architectures. This page explains
-        how Asymm proves that, what a customer can and cannot verify today, and how compliance
-        shops that require independent build verification can engage Asymm directly.</p>
+    <p>Verify the integrity of a downloaded archive with the signed checksums for that release. An independent rebuild also needs the matching source, build scripts and toolchain.</p>
 </header>
 
 <section>
@@ -14,26 +11,11 @@
     <p>For verifying the GPG signature on the published checksums file and the SHA256 of each
         artefact you downloaded, see
         <a href="/product/eliya/user-guide/verify-download.html" class="org-link org-link--inline org-link--internal">Verify your download</a>.</p>
-    <p>Verifying the download is the form of integrity check that the major compliance frameworks
-        consider sufficient. PCI DSS, HIPAA, SOX, FedRAMP, and the EU Cyber Resilience Act mandate
-        signed artefacts, SBOMs, and vendor attestation rather than customer-side independent
-        rebuild.</p>
 </section>
 
 <section>
-    <h2 class="section-title">How Eliya proves reproducibility internally</h2>
-    <p>Every release is built bit-identical across multiple independent runs on both x86_64 and
-        aarch64. The verification runs as a release-qualification gate: a release is not signed
-        and published until two independent builds of the same source produce byte-identical
-        tarballs.</p>
-    <p>Reproducibility closes a gap a signature alone does not. A signature proves the signing key
-        was used; it does not prove the binary corresponds to the published source. Bit-identical
-        reproducibility means the published source rebuilds to the signed binary, so the binary
-        has no patches beyond what the source carries.</p>
-    <p>The source tarball attached to each
-        <a href="https://github.com/asymmsystems/eliya-jdk/releases" class="org-link org-link--inline org-link--external">GitHub Release</a>
-        is inspectable. The build orchestration that produces a release is currently
-        asymm-internal.</p>
+    <h2 class="section-title">Evidence for 25.0.3</h2>
+    <p>The public release includes binaries and a signed checksum file. The automatically generated source archive contains the public documentation repository. It does not contain the Eliya runtime source or build scripts. Asymm is reconciling the materials needed for an independent rebuild.</p>
 </section>
 
 <section>
@@ -86,20 +68,7 @@
 
 <section>
     <h2 class="section-title">Independent rebuild verification</h2>
-    <p>The build orchestration that produces an Eliya release is currently asymm-internal. A
-        customer cannot today independently rebuild Eliya from public materials and obtain a
-        byte-identical artefact, because the build scripts, signing flow, and packaging recipe
-        are not part of the public source distribution.</p>
-    <p>For most compliance and audit postures this is sufficient. The major frameworks (PCI DSS,
-        HIPAA, SOX, FedRAMP, EU CRA) mandate signed artefacts, SBOMs, and vendor attestation, not
-        customer-side rebuild. Verifying your download (signature plus SHA256) and reading the
-        source tarball attached to each Release is what those frameworks expect.</p>
-    <p>If your compliance or audit posture does require independent build verification (typical
-        in defence, critical-infrastructure, and EU sovereign-cloud procurements where NIST
-        800-53 SR-3 / SR-4 attestation and SLSA-level provenance combine with sovereign supply-
-        chain mandates), contact us at
-        <a href="mailto:audit@asymm.systems" class="org-link org-link--inline org-link--external">audit@asymm.systems</a>
-        and we will discuss the arrangement that matches your posture.</p>
+    <p>When the full corresponding source and build instructions are published, compare an independently rebuilt artifact with the digest of the same published package and architecture. Until then, no independent 25.0.3 rebuild result is claimed here.</p>
 </section>
 
 <section>
@@ -110,7 +79,7 @@
         <li><a href="/product/eliya/user-guide/diff-from-upstream.html" class="org-link org-link--inline org-link--internal">Diff from upstream OpenJDK</a>:
             what Eliya changes vs upstream OpenJDK</li>
         <li><a href="/product/eliya/lifecycle.html" class="org-link org-link--inline org-link--internal">Lifecycle and support</a>:
-            quarterly cadence and the reproducibility commitment across every quarterly CPU</li>
+            release targets and actual deliveries</li>
     </ul>
 </section>
 

@@ -189,13 +189,7 @@ status=published
 <h2 class="section-title" style="margin-top: 4rem">General</h2>
 
 <h3>Is Eliya TCK-certified?</h3>
-<p >Not yet. The upstream OpenJDK 25 source passes the Java SE 25 Technology Compatibility
-    Kit (TCK), but TCK conformance is a property of a specific built binary, not of the source
-    code. The Eliya binary is its own build and has not yet been run against the TCK
-    separately. The Eliya binary's own TCK run, under the OpenJDK Community TCK License
-    Agreement (OCTLA), is a Phase 2 deliverable; when complete the result will be published
-    on the
-    <a href="/product/eliya/security.html" class="org-link org-link--inline org-link--internal">security page</a>.</p>
+<p>Asymm has published no Java SE 25 TCK result for the Eliya 25.0.3 binary. Test your application on the exact build before migration.</p>
 
 <h3>Can I use Eliya in production?</h3>
 <p >Yes. Eliya is distributed under GPLv2 with the Classpath Exception
@@ -215,8 +209,7 @@ status=published
     reinforced, and diagnostic VM options unlocked (which makes JFR + async-profiler trivially
     usable today via one-flag activation). Phase 2 (planned) adds continuous JFR + unified GC
     logging by default plus bundled Eclipse MAT + async-profiler. Also: an <code>asymm</code>
-    diagnostic CLI and distribution via the Foojay DISCO API (registration in progress; SDKMAN!
-    surfaces Eliya once their backend cutover completes). Eliya does NOT modify
+    diagnostic CLI and Linux packages listed in Foojay Disco. Eliya does NOT modify
     <code>java.security</code>; upstream JDK 25 defaults are already correct, and
     duplicating them would add nothing. The flag deliberately does not set GC choice or
     tuning; JDK 25's automatic ergonomics handle that. Everything else is upstream
@@ -277,10 +270,7 @@ status=published
     <a href="/product/eliya/security.html" class="org-link org-link--inline org-link--internal">security page</a>.</p>
 
 <h3>Is commercial support available?</h3>
-<p >Not today. Eliya is a community distribution with a quarterly
-    CPU commitment but no paid support tier. GitHub Issues on
-    <a href="https://github.com/asymmsystems/eliya-jdk" class="org-link org-link--inline org-link--external">the public repo</a>
-    are the community support channel. Commercial support is a Phase 2 consideration.</p>
+<p>Eliya is available as a community distribution. Paid support is in preparation. Paid incident response is unavailable and orders are closed. For community questions, use the <a href="https://github.com/asymmsystems/eliya-jdk/issues">public issue tracker</a>.</p>
 
 <h3>Why no Windows build?</h3>
 <p >Eliya is server-first. The compliance-conscious workloads Eliya
@@ -450,7 +440,7 @@ status=published
       "name": "Is Eliya TCK-certified?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not yet. The upstream OpenJDK 25 source passes the Java SE 25 Technology Compatibility Kit (TCK), but TCK conformance is a property of a specific built binary, not of the source code. The Eliya binary is its own build and has not yet been run against the TCK separately. The Eliya binary's own TCK run, under the OpenJDK Community TCK License Agreement (OCTLA), is a Phase 2 deliverable; when complete the result will be published on the security page."
+        "text": "Asymm has published no Java SE 25 TCK result for the Eliya 25.0.3 binary. Test your application on the exact build before migration."
       }
     },
     {
@@ -466,7 +456,7 @@ status=published
       "name": "How does Eliya differ from OpenJDK?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "See the Eliya overview page and the precise diff from upstream. In short: Phase 1 today (25.0.3) ships six operational-readiness ergonomics behind -XX:EliyaProfile=Production: heap-dump-on-OOM with structured path, exit-on-OOM, Native Memory Tracking summary, predictable crash log path, container support reinforced, and diagnostic VM options unlocked (which makes JFR + async-profiler trivially usable today via one-flag activation). Phase 2 (planned) adds continuous JFR + unified GC logging by default plus bundled Eclipse MAT + async-profiler. Also: an asymm diagnostic CLI and distribution via the Foojay DISCO API (registration in progress; SDKMAN! surfaces Eliya once their backend cutover completes). Eliya does NOT modify java.security; upstream JDK 25 defaults are already correct, and duplicating them would add nothing. The flag deliberately does not set GC choice or tuning; JDK 25's automatic ergonomics handle that. Everything else is upstream OpenJDK."
+        "text": "See the Eliya overview page and the precise diff from upstream. In short: Phase 1 today (25.0.3) ships six operational-readiness ergonomics behind -XX:EliyaProfile=Production: heap-dump-on-OOM with structured path, exit-on-OOM, Native Memory Tracking summary, predictable crash log path, container support reinforced, and diagnostic VM options unlocked (which makes JFR + async-profiler trivially usable today via one-flag activation). Phase 2 (planned) adds continuous JFR + unified GC logging by default plus bundled Eclipse MAT + async-profiler. Also: an asymm diagnostic CLI and Linux packages listed in Foojay Disco. Eliya does NOT modify java.security; upstream JDK 25 defaults are already correct, and duplicating them would add nothing. The flag deliberately does not set GC choice or tuning; JDK 25's automatic ergonomics handle that. Everything else is upstream OpenJDK."
       }
     },
     {
@@ -522,7 +512,7 @@ status=published
       "name": "Is commercial support available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not today. Eliya is a community distribution with a quarterly CPU commitment but no paid support tier. GitHub Issues on the public repo are the community support channel. Commercial support is a Phase 2 consideration."
+        "text": "Eliya is available as a community distribution. Paid support is in preparation. Paid incident response is unavailable and orders are closed. Use the public issue tracker for community questions."
       }
     },
     {

@@ -141,13 +141,11 @@
 <section id="patch-commitment" style="margin-bottom: 5rem">
     <h2 class="section-title">Patch commitment</h2>
     <ul >
-        <li><strong>Quarterly CPU:</strong> Eliya publishes within two weeks of each upstream OpenJDK CPU
+        <li><strong>Quarterly CPU:</strong> Eliya targets publication within 14 days of each upstream OpenJDK CPU
             (third Tuesday of January, April, July, October).</li>
         <li><strong>CVE-triggered rebuild:</strong> If upstream releases an out-of-cycle patch for a
             critical CVE, Eliya targets one week to ship.</li>
-        <li><strong>No SLA:</strong> Eliya does not today offer commercial support SLAs. The target windows
-            above are commitments, not contractual guarantees. Enterprise support is a Phase 2
-            consideration.</li>
+        <li>Eliya is available as a community distribution. Paid support is in preparation. Paid incident response is unavailable and orders are closed.</li>
     </ul>
 
     <p style="margin-top: 1.5rem; font-size: 0.95rem">
@@ -165,27 +163,13 @@
 </section>
 
 <section style="margin-bottom: 5rem">
-    <h2 class="section-title">FIPS 140-3 variant: Phase 2</h2>
-    <p >A FIPS 140-3 compliant Eliya variant
-        (<code>eliya-25-fips.tar.gz</code>) is a Phase 2 deliverable. The standard
-        <code>eliya-25.tar.gz</code> distribution ships with SunJCE (not FIPS-validated). The FIPS
-        variant ships with the Bouncy Castle FIPS provider (CMVP cert #4943, interim; sunset 2027-01-16)
-        pre-registered at provider slot 1, SunJCE excluded from <code>java.base</code> at build time,
-        patched <code>java.security.Security</code> refusing non-FIPS provider mutations at runtime,
-        and BC-FJA approved-only mode engaged from an Eliya-owned system property. The full
-        four-layer enforcement architecture, Interim Validation caveat, sunset commitment, and
-        buyer FAQ live on the dedicated
-        <a href="/product/eliya/fips.html" class="org-link org-link--inline org-link--internal">FIPS variant page</a>.</p>
-
-    <p style="margin-top: 1.5rem">If your organisation requires FIPS-validated
-        cryptography for procurement (financial services, healthcare, government), join the early access list to
-        be notified when the FIPS variant is available.</p>
-
+    <h2 class="section-title">Planned FIPS variant</h2>
+    <p>A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced. See the <a href="/product/eliya/fips.html">provider validation scope</a>.</p>
     <@renderWaitlistForm
         formspree_url="https://formspree.io/f/mgodvdvb"
         product_tag="fips"
         heading="Get notified when the FIPS variant is available"
-        body="A FIPS 140-3 compliant Eliya variant (<code>eliya-25-fips.tar.gz</code>) with Bouncy Castle FIPS provider (CMVP cert #4943, sunset 2027-01-16) pre-installed is a Phase 2 deliverable. If your organisation requires FIPS-validated cryptography (financial services, healthcare, government procurement), join the list to be notified when the FIPS variant ships."
+        body="A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced."
         submit_label="Notify me about FIPS variant" />
 </section>
 
@@ -218,12 +202,12 @@
             <tr>
                 <td>Phase 2</td>
                 <td>Bundled local diagnostic tools (Eclipse MAT, async-profiler): keeps forensic capability inside the security perimeter</td>
-                <td>target H2 2026</td>
+                <td>No release date announced</td>
             </tr>
             <tr>
                 <td>Phase 2</td>
                 <td>FIPS 140-3 variant (separate artifact, Bouncy Castle FIPS)</td>
-                <td>target H2 2026</td>
+                <td>No release date announced</td>
             </tr>
             <tr>
                 <td>Phase 3</td>
@@ -309,11 +293,7 @@
 <section class="technical-inset">
     <div style="max-width: 800px; margin: 0 auto">
         <h3>TCK pedigree</h3>
-        <p>Upstream OpenJDK 25 source passes the Java SE 25 Technology Compatibility Kit (TCK).
-            TCK conformance is a property of a specific built binary, not of the source code:
-            every OpenJDK build needs to be tested separately by its maker. Eliya is built from
-            the same upstream OpenJDK 25 source, but the Eliya binary is its own build and has
-            not yet been run against the TCK.</p>
+        <p>Asymm has published no Java SE 25 TCK result for the Eliya 25.0.3 binary. Test your application on the exact build before migration.</p>
         <p style="margin-top: 1rem">The Eliya binary's own TCK run, under the OpenJDK Community
             TCK License Agreement (OCTLA), is a Phase 2 deliverable. When complete, the result
             will be published here: pass cleanly or document the deltas.</p>

@@ -31,9 +31,7 @@ status=published
 <p>Neither is a fix, because neither can stand where the problem is. The writer is native, it is inside the
     process, and it emits cleartext <strong>as the stream is written</strong>. There is no moment at which an
     outer layer holds those bytes and could decide otherwise.</p>
-<p><strong>Eliya redacts at the serialisation boundary, inside the VM, as the stream is written.</strong>
-    Targeted at <strong>25.0.4</strong>. It is the one place the control can be completed, and it kills the
-    dilemma instead of trading one risk for another.</p>
+<p>Asymm proposes redaction inside the VM as the diagnostic stream is written. Eliya 25.0.3 does not provide this control. No release date has been announced.</p>
 
 <h2>What else PCI asks that a wrapper cannot answer</h2>
 <p>We decomposed PCI DSS v4.0.1 clause by clause. These are the ones where an outer layer runs out of room.</p>
@@ -52,7 +50,7 @@ status=published
             <td>Secrets never reach a diagnostic artifact</td>
             <td>The writer emits cleartext as it streams. Post-hoc scrubbing acts on a file that already
                 contains the PAN.</td>
-            <td><strong>25.0.4</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>3.3.1</strong> SAD not stored after authorization</td>
@@ -61,7 +59,7 @@ status=published
                 touch the <code>byte[]</code> inside a <code>SecretKeySpec</code> from
                 <code>KeyStore.getKey</code>, whose <code>destroy()</code> throws in the common providers, nor
                 the copies a moving collector left behind.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>3.6.1 / 3.7.1</strong> key custody and lifecycle</td>
@@ -69,7 +67,7 @@ status=published
             <td>An HSM with non-extractable keys genuinely wins, and we say so. But nothing stops in-process
                 code loading a raw key, and <strong>envelope encryption structurally requires the plaintext
                 data key in process memory</strong>.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>4.2.1</strong> strong transit cryptography</td>
@@ -77,14 +75,14 @@ status=published
             <td><code>jdk.tls.disabledAlgorithms</code> is <em>settable</em>. A library can still build its own
                 <code>SSLContext</code> with a permissive <code>TrustManager</code> and negotiate whatever the
                 peer offers. A mesh does not see the call your app makes directly to a gateway.</td>
-            <td><strong>25.0.6</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>10.2.1 / 10.3.x</strong> audit logs enabled, active, protected</td>
             <td>The trail cannot be silenced or suppressed from inside</td>
             <td>A WORM store seals what it <strong>received</strong>. It cannot detect a record suppressed
                 before it ever left the host: absence is indistinguishable from "nothing happened".</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>2.2.1</strong> configuration standards</td>
@@ -92,14 +90,14 @@ status=published
             <td>An admission webhook validates the spec it can <strong>see</strong>. It cannot see
                 <code>JAVA_TOOL_OPTIONS</code> baked into an image layer, nor a value the process changes after
                 startup.</td>
-            <td><strong>25.0.5</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>6.3.3</strong> patches installed within a month</td>
             <td>The <strong>fixed code is the code running</strong></td>
             <td>"Installed" is not "loaded". A scanner reads the image. Shading, classloader order, and a
                 process nobody restarted mean the vulnerable class can still be live.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
     </tbody>
 </table>
@@ -121,9 +119,7 @@ status=published
     retain and review your logs. Your gateway should tokenise at ingest so that SAD never enters your JVM at
     all, and where you can do that, <strong>do it</strong>: it is the right answer and it dissolves the
     problem.</p>
-<p>And we will not tell you a plan is a product. In-process redaction lands in <strong>25.0.4</strong>. It is
-    not shipped today. What ships today is the quarterly cadence, the signed release with an SBOM,
-    production-readiness defaults behind one flag, and provable flag provenance.</p>
+<p>The 25.0.3 release includes Linux packages, a checksum file and its detached signature. The July and October update targets were missed. See the <a href="/product/eliya/lifecycle.html">release record</a>.</p>
 
 <h2>The evidence an assessor actually wants</h2>
 <p>Your QSA does not want a policy PDF. They want to know what was <strong>in force</strong>, not what was

@@ -35,10 +35,7 @@ status=published
     </div>
 
     <h3 style="margin-top: 1.5rem">Gradle toolchain auto-provisioning</h3>
-    <p>Gradle's JVM toolchain auto-provisioning resolves Eliya via SDKMAN! (once registration completes,
-        <a href="https://github.com/sdkman/sdkman-db-migrations/pull/783" class="org-link org-link--inline org-link--external">PR #783</a>;
-        until then, point Gradle at the JAVA_HOME path where you installed Eliya manually).
-        The standard <code>java.toolchain</code> block works without Eliya-specific syntax.</p>
+    <p>Configure your Gradle toolchain to use the local path of the verified Eliya installation.</p>
 
     <h3 style="margin-top: 1.5rem">Paketo Buildpacks (Spring Boot)</h3>
     <p>Paketo's default Java buildpack uses Liberica. To swap to Eliya, set the
@@ -142,8 +139,7 @@ status=published
 
     <h3 style="margin-top: 1.5rem">GitHub Actions</h3>
     <p>Use <code>actions/setup-java</code> with <code>distribution: 'jdkfile'</code> pointing at
-        an Eliya tar.gz from GitHub Releases. SDKman-based <code>actions/setup-java</code> with
-        <code>distribution: 'eliya'</code> ships once SDKman registration is live.</p>
+        an Eliya tar.gz from GitHub Releases.</p>
 
     <h3 style="margin-top: 1.5rem">Jenkins</h3>
     <p>Configure Eliya as a Tool in <em>Manage Jenkins &rarr; Tools &rarr; JDK installations</em>.
@@ -193,14 +189,9 @@ status=published
         <li><strong>Bouncy Castle (non-FIPS)</strong>: standard provider registration via
             <code>java.security</code> or programmatic
             <code>Security.addProvider()</code>.</li>
-        <li><strong>Bouncy Castle FIPS</strong> (CMVP cert #4943, sunset 2027-01-16): will ship preinstalled in the Phase 2
-            <code>eliya-jdk-fips</code> variant; for Phase 1 use, add as a dependency and configure
-            <code>java.security</code> for FIPS-mode operation.</li>
+        <li>A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced.</li>
     </ul>
-    <p>FIPS-validated cryptography in Phase 1 requires manual provider configuration. The Phase 2
-        FIPS variant simplifies this with a preconfigured distribution;
-        <a href="/product/eliya/security.html#waitlist" class="org-link org-link--inline org-link--internal">sign up</a>
-        for notification.</p>
+    <p>See the <a href="/product/eliya/fips.html">validation scope</a> before evaluating the planned variant.</p>
 </section>
 
 <section style="margin-bottom: 5rem">

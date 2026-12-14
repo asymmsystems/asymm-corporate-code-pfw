@@ -8,13 +8,7 @@ status=published
 <header class="page-header">
     <span class="section-kicker">Eliya</span>
     <h1>Lifecycle &amp; support</h1>
-    <p style="max-width: 60ch">Eliya aligns with the upstream OpenJDK release and security
-        cadence. LTS versions receive quarterly Critical Patch Updates; from Eliya 25.0.5 onward,
-        Eliya targets publication within two weeks of each upstream CPU.
-        The first signed GA (25.0.3, published 2026-06-10) was a special case during signing-
-        infrastructure bring-up; 25.0.4 lands the Phase 2 delivery cutover (ADR-29 version
-        identity, FIPS variant, hardened pipeline) alongside the July CPU and ships within four
-        weeks of upstream; 25.0.5 onward follows the tight two-week window.</p>
+    <p style="max-width: 60ch">As of 15th December 2026, the latest public release is the <a href="https://github.com/asymmsystems/eliya-jdk/releases/tag/eliya-jdk-25.0.3">Eliya 25.0.3 release</a>. Paid support is in preparation.</p>
 </header>
 
 <section style="margin-bottom: 5rem">
@@ -73,10 +67,7 @@ status=published
 
 <section style="margin-bottom: 5rem">
     <h2 class="section-title">Quarterly CPU calendar</h2>
-    <p style="margin-bottom: 1.5rem">OpenJDK publishes Critical Patch Updates on the third
-        Tuesday of January, April, July, and October. From Eliya 25.0.5 onward, Eliya targets
-        publication within two weeks of each upstream release. 25.0.4 is a Phase 2 delivery
-        cutover on the July CPU and extends this window to four weeks for that quarter only.</p>
+    <p>Our target for supported quarterly updates is 14 days after the upstream release. The table records the original targets and the published result.</p>
 
     <table class="clinical-table">
         <thead>
@@ -90,17 +81,16 @@ status=published
         </thead>
         <tbody>
             <tr><td>Q2 2026</td><td>2026-04-21</td><td>2026-06-10 *</td><td>25.0.3</td><td>Shipped</td></tr>
-            <tr><td>Q3 2026</td><td>2026-07-21</td><td>&le;&nbsp;2026-08-19</td><td>25.0.4</td><td>Scheduled</td></tr>
-            <tr><td>Q4 2026</td><td>2026-10-20</td><td>&le;&nbsp;2026-11-03</td><td>25.0.5</td><td>Scheduled</td></tr>
+            <tr><td>Q3 2026</td><td>2026-07-21</td><td>&le;&nbsp;2026-08-19</td><td>25.0.4</td><td>Missed</td></tr>
+            <tr><td>Q4 2026</td><td>2026-10-20</td><td>&le;&nbsp;2026-11-03</td><td>25.0.5</td><td>Missed</td></tr>
+            <tr><td>November 2026</td><td>Additional upstream update</td><td>No separate delivery date announced</td><td>25.0.5.1</td><td>Catch-up assessment open</td></tr>
             <tr><td>Q1 2027</td><td>2027-01-19</td><td>&le;&nbsp;2027-02-02</td><td>25.0.6</td><td>Scheduled</td></tr>
             <tr><td>Q2 2027</td><td>2027-04-20</td><td>&le;&nbsp;2027-05-04</td><td>25.0.7</td><td>Scheduled</td></tr>
             <tr><td>Q3 2027</td><td>2027-07-20</td><td>&le;&nbsp;2027-08-03</td><td>25.0.8</td><td>Scheduled</td></tr>
         </tbody>
     </table>
     <p style="margin-top: 1rem; font-size: 0.9rem">
-        * 25.0.3 was the first GA; 25.0.4 is the Phase 2 delivery cutover (within four weeks
-        of the July CPU); 25.0.5 onward targets within two weeks of each upstream CPU.
-        Upstream CPU window: third Tuesday of January, April, July, and October.
+        * GitHub published the first release on 9th June 2026 UTC (10th June in Colombo). Checked on 15th December 2026. The next action is to validate a build from the current upstream update, publish it with its corresponding source and record the actual dates here. Future rows are targets.
     </p>
 
     <p style="margin-top: 1.5rem; font-size: 0.95rem">
@@ -121,8 +111,7 @@ status=published
         one week to ship the corresponding rebuild.</p>
     <p style="margin-top: 1rem">Eliya tracks upstream's out-of-cycle releases; Eliya does not
         unilaterally determine what constitutes a critical CVE. If upstream treats an issue as
-        quarterly-cycle, Eliya does too. This alignment ensures Eliya users get the same CVE
-        response timing as upstream OpenJDK consumers.</p>
+        quarterly-cycle, Eliya does too. See the release record above for delivered updates.</p>
 </section>
 
 <section style="margin-bottom: 5rem">
@@ -169,12 +158,9 @@ status=published
     <p><strong>Phase 1 (current).</strong> Eliya tracks upstream OpenJDK&nbsp;25 LTS with the
         quarterly CPU cadence documented above.</p>
 
-    <p style="margin-top: 1rem"><strong>Phase 2 (next major release, target H2 2026).</strong> Adds:</p>
+    <p style="margin-top: 1rem"><strong>Phase 2 (planned).</strong> No release date has been announced. The proposed scope includes</p>
     <ul>
-        <li><strong>FIPS variant (<code>eliya-25-fips</code>)</strong>: separate artifact
-            with a FIPS-validated provider. FIPS variants typically have longer CPU lag than
-            non-FIPS (CMVP recertification of cryptographic modules adds weeks); target one CPU
-            cycle behind standard Eliya.</li>
+        <li>A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced.</li>
         <li><strong>Bundled diagnostic tools</strong>: Eclipse MAT (headless) and
             async-profiler. These have their own upstream releases independent of OpenJDK; Eliya
             tracks their stable branches and bundles a refresh in each quarterly CPU.</li>
@@ -182,10 +168,7 @@ status=published
             variants.</li>
     </ul>
 
-    <p style="margin-top: 1rem"><strong>Phase 3 (target 2027).</strong> Asymm
-        Forensics ships with its own SemVer cadence independent of the Eliya JDK: cross-correlation
-        analysis improvements ship more frequently than the JDK's quarterly CPU;
-        pattern-detection library updates align with quarterly CPUs.</p>
+    <p style="margin-top: 1rem"><strong>Planned.</strong> Asymm is considering diagnostic analysis as a future support feature. No release date has been announced.</p>
 
     <p style="margin-top: 1rem"><strong>Phase 4 (demand-gated).</strong> Compliance profile values
         ship as the underlying frameworks require. Profile content is aligned with the framework's
@@ -214,8 +197,7 @@ status=published
     </ul>
     <p style="margin-top: 1rem">For organisations requiring extended support beyond Eliya's Phase 1
         commitment, third-party LTS providers (Azul, BellSoft) offer 8+ year LTS windows for
-        JDK&nbsp;25<button type="button" class="cite-ref" aria-label="Citation"><span class="cite-icon">i</span><span class="cite-tooltip"><a href="https://endoflife.date/azul-zulu" class="cite-link">Azul Zulu</a> to 2033/2035; <a href="https://endoflife.date/bellsoft-liberica" class="cite-link">BellSoft Liberica</a> to 2034.</span></button>. When Asymm Systems offers commercial support in Phase 2+, extended LTS
-        becomes an in-scope contractual deliverable for paying customers.</p>
+        JDK&nbsp;25<button type="button" class="cite-ref" aria-label="Citation"><span class="cite-icon">i</span><span class="cite-tooltip"><a href="https://endoflife.date/azul-zulu" class="cite-link">Azul Zulu</a> to 2033/2035; <a href="https://endoflife.date/bellsoft-liberica" class="cite-link">BellSoft Liberica</a> to 2034.</span></button>. Asymm has no extended support offer open.</p>
 </section>
 
 <div style="margin-top: 5rem; text-align: center">

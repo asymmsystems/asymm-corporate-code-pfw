@@ -240,16 +240,13 @@ status=published
         regions depending on deployment; JFR has consistent semantics regardless of where
         captured.</p>
 
-    <h4>10. Cross-artefact correlation (Phase 3 Asymm Forensics preview)</h4>
+    <h4>10. Comparing diagnostic records</h4>
     <p>JFR alone tells you what events occurred. Heap dumps alone tell you what was retained.
         Thread dumps alone tell you what threads were doing. GC logs alone tell you what the
-        collector did. Crash logs alone tell you the moment of failure. <strong>Asymm
-        Forensics correlates them.</strong> Was the OOM preceded by a specific allocation
+        collector did. Crash logs alone tell you the moment of failure. We plan to investigate how Asymm Forensics could help an engineer compare those records. Was the OOM preceded by a specific allocation
         pattern (JFR + heap dump)? Did the GC pause correlate with a specific lock contention
         pattern (GC log + thread dump)? Was the crash preceded by JIT pressure (crash log +
-        JFR compilation events)? This is what no APM does: APM correlates metrics;
-        forensics correlates artefacts. The artefacts must exist on disk for forensics to
-        work. Eliya makes them exist on disk by default.</p>
+        JFR compilation events)? Each comparison requires the relevant records from the same incident.</p>
 
 
     <h3>Coexistence patterns</h3>
@@ -314,11 +311,7 @@ status=published
         with the data. FIPS-validated build variant for procurement-restricted environments.
         Capability flag carve-outs for fine-grained control.</p>
 
-    <p><strong>Phase 3: <em>Asymm Forensics cross-correlation
-        engine.</em></strong> JFR + heap dumps + thread dumps + GC logs + crash artefacts
-        analysed together to generate compliance-aligned root-cause reports. No APM does this
-        because no APM has the raw artefacts. The architectural argument that Phase 1 makes
-        possible.</p>
+    <p><strong>Planned Eliya support feature.</strong> Asymm Forensics would help an engineer examine multiple diagnostic records from a JVM incident. It has no public release date.</p>
 
     <p><strong>Phase 4 (demand-gated): <em>compliance-aligned profile flags.</em></strong>
         <code>EliyaProfile=PCIDSS</code>, <code>=HIPAA</code>, <code>=SOX</code>,

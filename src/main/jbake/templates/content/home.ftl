@@ -8,17 +8,17 @@
     <div class="container">
         <div class="section-intro">
             <span class="section-kicker">Compliance-by-Compilation</span>
-            <h2>Fail the build, not the audit.</h2>
-            <p>Compliance and conformance are usually found late, in integration, certification, or an audit. Asymm Systems makes them part of the build: a non-conforming architecture does not ship, because it does not compile.</p>
+            <h2>Which rules can a build check?</h2>
+            <p>Our Organization-as-Code research starts with telecom component specifications. We are investigating which rules can be checked in a build and which need evidence from a running system.</p>
         </div>
         <div class="bento-grid">
 
             <@renderBentoCard
                 cardClass="bento-dial"
-                badge="ODA-Native"
-                title="Build-Time Compliance Verification"
-                text="The developer ecosystem that understands TMFC components, eTOM processes, and Open APIs natively. Non-compliant architecture and spec violations fail the build, not the integration round."
-                status="Prototype complete. Launching 2026."
+                badge="Telecom research"
+                title="Dial language prototype"
+                text="The prototype checks component identifiers against its catalog in work on TM Forum Open Digital Architecture."
+                status="Early internal prototype."
                 cta_label="Explore Dial"
                 cta_href="/product/dial.html">
                 <#assign dial_color = "#e6e6e6">
@@ -27,10 +27,10 @@
 
             <@renderBentoCard
                 cardClass="bento-eliya eliya-trigger-parent"
-                badge="Platform Foundation"
-                title="The JDK Built for Telecom"
-                text="OpenJDK for compliance-conscious industries. Operational-readiness defaults out of the box (heap dump on OOM, NMT, crash log path, JFR one flag away). Diagnostic data stays inside your perimeter. Coming to SDKMAN."
-                install_cmd="sdk install java ${eliyaSdkmanId}"
+                badge="Java runtime"
+                title="Eliya JDK 25"
+                text="OpenJDK for compliance-conscious industries. Operational-readiness defaults out of the box (heap dump on OOM, NMT, crash log path, JFR one flag away). Diagnostic data stays inside your perimeter."
+                install_cmd=eliyaCurlCommand
                 cta_label="Download"
                 cta_href="/product/eliya.html">
                 <div class="bento-watermark bento-watermark-eliya">
@@ -42,7 +42,7 @@
             </@renderBentoCard>
         </div>
 
-        <p class="bento-industries">Eliya is tuned for regulated industries:
+        <p class="bento-industries">Eliya documentation by industry:
             <a href="/product/eliya/industries/telecom" class="org-link org-link--inline org-link--internal">telecom</a>,
             <a href="/product/eliya/industries/financial-services" class="org-link org-link--inline org-link--internal">financial services</a>,
             <a href="/product/eliya/industries/healthcare" class="org-link org-link--inline org-link--internal">healthcare</a>, and
@@ -50,7 +50,7 @@
 
         <!-- Market context -->
         <div class="market-context">
-            <p>Dial serves the <strong>TMF Open Digital Architecture</strong> ecosystem - the global standard for telecom digital transformation. We started with telecom because that's where we have 15 years of domain expertise. The approach is designed to extend to any industry with formal specifications.</p>
+            <p>Dial research starts with <strong>TM Forum Open Digital Architecture</strong>. Our founder has worked in telecom software architecture for more than 15 years.</p>
 
             <div class="market-image-wrapper">
                 <img src="/images/oda-simplified.png" alt="ODA Simplified Mapping" class="market-img" />
@@ -85,23 +85,23 @@
         <div class="section-intro">
             <span class="section-kicker">The Methodology</span>
             <h2>Rethinking Compliance</h2>
-            <p>We believe true compliance isn't verified manually before deployment - it's enforced automatically during the development process.</p>
+            <p>A specification can describe a component name, an interaction between systems or an operating procedure. Each calls for different evidence.</p>
         </div>
         <div class="pipeline-grid">
             <@renderPipelineStep
                 number="01"
-                title="ODA-Native Development"
-                text="Build components using ODA standards as first-class developer constructs in a specification-aware ecosystem." />
+                title="Model a component"
+                text="Our research begins with the component and the rule that applies to it." />
             <div class="pipeline-connector"></div>
             <@renderPipelineStep
                 number="02"
-                title="Build-Time Compliance"
-                text="Shift TMF compliance validation entirely to the left. Violations are caught during the build, not during expensive integration rounds." />
+                title="Check an identifier"
+                text="The Dial prototype checks component identifiers against its catalog." />
             <div class="pipeline-connector"></div>
             <@renderPipelineStep
                 number="03"
-                title="Production-Ready Execution"
-                text="Deploy standard, compliant TMF components on Eliya, with operational-readiness and observability defaults built in for demanding production workloads." />
+                title="Verify operation"
+                text="A claim about interoperability needs a test against another system. A claim about operating controls needs operating evidence." />
         </div>
     </div>
 </section>

@@ -29,8 +29,7 @@ status=published
     system fails, or to scrub the file afterwards, which acts on a file that already contains the ePHI. The
     disclosure has already happened by the time an external tool can act, because the writer is native, it is
     inside the process, and it emits cleartext <strong>as the stream is written</strong>.</p>
-<p><strong>Eliya redacts at the serialisation boundary, inside the VM.</strong> Targeted at
-    <strong>25.0.4</strong>.</p>
+<p>Asymm proposes redaction inside the VM as the diagnostic stream is written. Eliya 25.0.3 does not provide this control. No release date has been announced.</p>
 
 <h2>Diagnostics that never leave your environment</h2>
 <p><strong>Eliya sends nothing outward. No telemetry. No SaaS dependency. No callback.</strong></p>
@@ -59,35 +58,35 @@ status=published
             <td>ePHI never reaches a diagnostic artifact in cleartext</td>
             <td>The writer emits as it streams. An external scrubber only ever opens a file that already holds
                 the record.</td>
-            <td><strong>25.0.4</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>164.312(b)</strong> audit controls</td>
             <td>The audit trail cannot be silenced or suppressed from inside the process</td>
             <td>A SIEM seals what it <strong>received</strong>, and cannot detect a record suppressed before it
                 left the host. Absence looks exactly like "nothing happened".</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>164.312(c)(1)</strong> integrity</td>
             <td>The record that arrives is the record that was emitted</td>
             <td>A chain sealed <strong>at emission</strong>, inside the process, turns suppression into a
                 detectable gap. A collector cannot vouch for what it never saw.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>164.312(e)(1)</strong> transmission security</td>
             <td>The negotiated TLS result actually holds</td>
             <td>A library can build its own <code>SSLContext</code> and ignore <code>java.security</code>.
                 <em>Settable</em> from outside is not <em>enforceable</em> from outside.</td>
-            <td><strong>25.0.6</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>164.308(a)(1)(ii)(B)</strong> risk management</td>
             <td>The <strong>fixed code is the code running</strong></td>
             <td>"Installed" is not "loaded". A scanner reads the image; shading, classloader order and an
                 unrestarted process mean the vulnerable class can still be live.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
     </tbody>
 </table>
@@ -100,9 +99,7 @@ status=published
     owners and Eliya does not compete with them.</p>
 <p>What we address is the residue: the small set of controls where the state lives inside the process, and the
     ePHI in a heap dump is the clearest example any auditor will ever be shown.</p>
-<p>We also will not tell you a plan is a product. In-process redaction lands in <strong>25.0.4</strong>. It is
-    not shipped today. What ships today is a quarterly security cadence committed through September 2029, a
-    signed release with an SBOM, production-readiness defaults behind one flag, and provable flag provenance.</p>
+<p>The 25.0.3 release includes Linux packages, a checksum file and its detached signature. The July and October update targets were missed. See the <a href="/product/eliya/lifecycle.html">release record</a>.</p>
 
 <h2>Where healthcare sits for us, honestly</h2>
 <p>Healthcare is a <strong>strategic</strong> segment for Eliya, not a deal-blocking one. We have seeded the

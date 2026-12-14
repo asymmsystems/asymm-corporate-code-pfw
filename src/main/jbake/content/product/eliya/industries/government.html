@@ -26,10 +26,7 @@ status=published
     a mode the module is <em>in</em>, not a file on disk.</p>
 <p>So the industry has quietly accepted a proxy: the presence of a validated artifact stands in for evidence of
     validated operation. That substitution is invisible in an audit and fatal in an incident.</p>
-<p>Eliya ships a <strong>FIPS-validated cryptographic module in 25.0.4</strong>, and in <strong>25.0.7</strong>
-    it can <strong>attest its own cryptographic posture</strong>: which providers resolved, in what order, that
-    the module loaded and self-tested, and that approved-only operation is in force. Signed, by the runtime,
-    about itself.</p>
+<p>A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced. Runtime cryptographic posture attestation is also a proposal. See the <a href="/product/eliya/fips.html">certificate scope</a>.</p>
 <p>That is the difference between handing an assessor a certificate and handing them evidence.</p>
 
 <h2>Data sovereignty is not a setting</h2>
@@ -51,26 +48,22 @@ status=published
     </thead>
     <tbody>
         <tr>
-            <td>Signed releases (Ed25519), SHA-256 checksums, <strong>SPDX SBOM</strong></td>
+            <td>SHA-256 checksum file and its detached signature on the public 25.0.3 release</td>
             <td><strong>Shipped</strong></td>
         </tr>
         <tr>
             <td><strong>CycloneDX SBOM</strong> alongside SPDX, and <strong>signed SLSA v1.0 build
                 provenance</strong> as an in-toto attestation</td>
-            <td><strong>25.0.4</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>Loaded-code attestation</strong>: what the JVM <em>actually loaded</em>, not what the
                 image contains</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
     </tbody>
 </table>
-<p style="margin-top: 1rem">On reproducibility, we are careful, and you should hold us to the exact wording.
-    <strong>Our builds are reproducible, and that is independently verifiable on request.</strong> What you
-    verify at your end is the download: the checksum and the detached signature, which you confirm yourself,
-    without trusting us. We do not tell you to rebuild the JDK from scratch and compare, because that is not the
-    claim we are making.</p>
+<p>The 25.0.3 release includes Linux packages, a checksum file and its detached signature. The July and October update targets were missed. See the <a href="/product/eliya/lifecycle.html">release record</a>. Independent rebuilding still needs the corresponding source and build materials.</p>
 <p><strong>On loaded-code attestation we will also be blunt about what is not new.</strong> A JVMTI agent can
     already enumerate loaded classes today. The inventory is commodity, and any vendor claiming "only the
     runtime knows what is loaded" should be pressed on it. What an agent <strong>cannot</strong> do is attest:
@@ -94,45 +87,40 @@ status=published
             <td>FIPS 140-3, NIST <strong>SC-13</strong></td>
             <td>Cryptographic posture provable, not asserted</td>
             <td>The provider chain and the self-test outcome exist only inside the process.</td>
-            <td><strong>25.0.4</strong> module, <strong>25.0.7</strong> attestation</td>
+            <td>Planned, dates unannounced</td>
         </tr>
         <tr>
             <td>NIST <strong>CM-6 / CM-7</strong></td>
             <td>The hardened configuration is the one <strong>in force</strong></td>
             <td>An admission controller validates the spec it can see, not <code>JAVA_TOOL_OPTIONS</code> in an
                 image layer or a value the process changed after startup.</td>
-            <td><strong>25.0.5</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td>NIST <strong>AU-2 / AU-9</strong></td>
             <td>The audit trail cannot be silenced or suppressed from inside</td>
             <td>A WORM store seals what it received. It cannot detect a record suppressed before it left the
                 host.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td>NIST <strong>SC-8</strong></td>
             <td>The negotiated TLS result actually holds</td>
             <td>A library can build its own <code>SSLContext</code> and ignore <code>java.security</code>.</td>
-            <td><strong>25.0.6</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td><strong>SI-2</strong>, EO 14028</td>
             <td>The <strong>fixed code is the code running</strong></td>
             <td>"Installed" is not "loaded": shading, classloader order, an unrestarted process.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
     </tbody>
 </table>
 
 <h2>Where we stand today</h2>
-<p>Eliya does <strong>not</strong> hold a FIPS 140-3 certificate today, and does not claim one. The validated
-    module lands in <strong>25.0.4</strong>. Eliya is not currently FedRAMP authorised, and is not a FedRAMP
-    shortcut: your authorisation boundary is yours, and a JDK is one component inside it.</p>
-<p>Of the compliance profile values reserved in the flag architecture, only <code>PCIDSS</code> is a named
-    release deliverable, in <strong>25.0.7</strong>. <code>FedRAMP</code> and the rest remain
-    <strong>demand-gated</strong>: they are built when a named customer asks, and we would rather tell you that
-    than show you a roadmap slide.</p>
+<p>The provider certificate covers the module. Asymm makes no FIPS or FedRAMP approval claim for Eliya 25.0.3.</p>
+<p>The published profile is Production. The compliance profile values shown above are prospective.</p>
 <p>Eliya is built from public OpenJDK source under GPLv2 with Classpath Exception, so you hold a perpetual right
     to the source and to keep building it. If Asymm stopped existing tomorrow, you would still have working,
     source-available binaries, and you could fall back to Eclipse Temurin in under a day. There is no lock-in,

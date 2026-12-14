@@ -23,9 +23,9 @@ status=published
     canary that rolled back is still serving traffic on the old code.</p>
 <p>So teams did what teams do: they guessed, they restarted things defensively, and they wrote a remediation
     report that said "patched" when what they meant was "we believe patched".</p>
-<p><strong>Eliya's loaded-code attestation makes that a query.</strong> Signed by the runtime, about itself:
+<p><strong>Asymm proposes loaded-code attestation to answer that query.</strong> Signed by the runtime, about itself:
     class to jar-of-origin, classloader, load order, hashes. Not what shipped. What <strong>loaded</strong>.
-    Targeted at <strong>25.0.7</strong>.</p>
+    This is a proposal with no announced delivery date.</p>
 <p>To be straight with you: a JVMTI agent can already enumerate loaded classes. The inventory is commodity, and
     we will not sell it to you as though it were not. What an agent cannot do is <strong>attest</strong>: it can
     be left unattached, refused by <code>-XX:-EnableDynamicAgentLoading</code>, or have its output rewritten by
@@ -51,8 +51,7 @@ status=published
     instant of the write.</p>
 <p>The usual answer is to disable heap dumps across the estate and lose the forensic evidence exactly where you
     most need it: in the high-volume, hard-to-reproduce failures that only happen under real load.
-    <strong>Eliya redacts at the serialisation boundary, inside the VM, as the stream is written</strong>
-    (<strong>25.0.4</strong>), so you keep the dump and lose the PAN.</p>
+    Redaction inside the VM is proposed. The 25.0.3 release does not provide that control.</p>
 
 <h2>What else the outside cannot close</h2>
 <table class="clinical-table">
@@ -68,31 +67,31 @@ status=published
             <td>Subscriber data and PAN in heap dumps, crash logs and JFR files</td>
             <td>The writer is native and inside the process, emitting cleartext as the stream is written.
                 Scrubbing acts on a file that already holds the data.</td>
-            <td><strong>25.0.4</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td>Which code is <em>actually running</em> across the estate</td>
             <td>"Installed" is not "loaded": shading, classloader order, unrestarted processes.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td>Audit trails on nodes an attacker has reached</td>
             <td>A SIEM seals what it <strong>received</strong>, and cannot detect a record suppressed before it
                 left the host. Absence looks like quiet.</td>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td>Config drift across thousands of nodes</td>
             <td>An admission controller validates the spec it can <em>see</em>, not
                 <code>JAVA_TOOL_OPTIONS</code> in an image layer nor a value changed after startup.</td>
-            <td><strong>25.0.5</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
         <tr>
             <td>TLS that a library quietly weakened</td>
             <td><code>java.security</code> is <em>settable</em>; a library building its own
                 <code>SSLContext</code> makes it not <em>enforceable</em>. Your mesh does not see the call to a
                 roaming partner's gateway.</td>
-            <td><strong>25.0.6</strong></td>
+            <td>Planned, date unannounced</td>
         </tr>
     </tbody>
 </table>
@@ -100,10 +99,7 @@ status=published
 <h2>Long-lived processes, and a cadence you can plan around</h2>
 <p>Telecom runs JVMs for months. That is a virtue for stability and a liability for patching, and it is exactly
     why "installed" versus "loaded" bites operators harder than anyone else.</p>
-<p>What ships today is the thing you can build a maintenance calendar on: a quarterly security refresh within
-    about two weeks of upstream OpenJDK, critical CVEs targeted inside a week, committed through the JDK 25 LTS
-    window (<strong>September 2029</strong>). Signed releases with checksums and an SBOM, so your supply-chain
-    review has something real to look at.</p>
+<p>The 25.0.3 release includes Linux packages, a checksum file and its detached signature. The July and October update targets were missed. See the <a href="/product/eliya/lifecycle.html">release record</a>.</p>
 
 <h2>What we do not claim</h2>
 <p>Eliya is a JDK. It will not do network security, it will not do lawful intercept, and it will not do your

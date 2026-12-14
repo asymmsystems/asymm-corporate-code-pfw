@@ -5,37 +5,10 @@
     <span class="section-kicker">Eliya</span>
     <h1>Downloads</h1>
     <p style="max-width: 60ch">Eliya ships JDK 25 LTS. Install today via direct archives or package formats
-        (linked below). SDKMAN! support is in onboarding. Every release includes <code>SHA256SUMS.txt</code>
+        (linked below). Every release includes <code>SHA256SUMS.txt</code>
         and a detached GPG signature; see
         <a href="/product/eliya/user-guide/verify-download.html" class="org-link org-link--inline org-link--internal">verify your download</a>.</p>
 </header>
-
-<section>
-    <h2 class="section-title">SDKMAN! (in onboarding)</h2>
-
-    <aside class="note">
-        <p style="margin: 0; font-size: 0.95rem"><strong>SDKMAN! registration is in progress.</strong>
-            Vendor-onboarding PR is at
-            <a href="https://github.com/sdkman/sdkman-db-migrations/pull/783" class="org-link org-link--inline org-link--external">sdkman/sdkman-db-migrations#783</a>;
-            <code>sdk install java ${eliyaSdkmanId}</code> will work once that PR merges and Eliya's
-            credentials are issued. For installation today, use the
-            <a href="#direct-downloads" class="org-link org-link--inline org-link--internal">direct downloads</a> below.</p>
-    </aside>
-
-    <p style="margin-bottom: 1.5rem">Once registered, one command. Works on any Linux and macOS shell that has
-        SDKMAN! installed. Handles upgrades automatically.</p>
-
-    <button type="button" class="inline-terminal" style="max-width: 600px"
-        onclick="copyToClipboard('sdk install java ${eliyaSdkmanId}')" aria-label="Copy command">
-        <code>sdk install java ${eliyaSdkmanId}</code>
-        <span class="copy-btn" aria-hidden="true">Copy</span>
-    </button>
-
-    <p style="margin-top: 2rem; font-size: 0.95rem">
-        Don't have SDKMAN!?
-        <a href="https://sdkman.io/install" class="org-link org-link--inline org-link--external">Install SDKMAN!</a>
-    </p>
-</section>
 
 <section id="direct-downloads">
     <h2 class="section-title">Direct downloads</h2>
@@ -234,7 +207,7 @@
         formspree_url="https://formspree.io/f/mgodvdvb"
         product_tag="fips"
         heading="FIPS 140-3 variant"
-        body="A FIPS 140-3 compliant Eliya variant (<code>eliya-25-fips.tar.gz</code>) with Bouncy Castle FIPS provider (CMVP cert #4943, sunset 2027-01-16) pre-installed is a Phase 2 deliverable."
+        body="A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced."
         submit_label="Notify me about FIPS variant" />
 
     </div>

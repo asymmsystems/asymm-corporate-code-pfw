@@ -1,5 +1,5 @@
 title=Dial
-description=Dial verifies TMF Open Digital Architecture conformance at build time. A developer ecosystem for building ODA components that conform by construction.
+description=Dial is an early language prototype for telecom software. It checks component identifiers against its catalog.
 type=page
 status=published
 ~~~~~~
@@ -7,35 +7,26 @@ status=published
 <header class="page-header">
     <span class="section-kicker">Dial</span>
     <h1>Dial</h1>
-    <p style="max-width: 60ch">Build ODA components that conform by construction.</p>
+    <p style="max-width: 60ch">An early language prototype for telecom software.</p>
 </header>
 
 <section style="margin-bottom: 4rem">
-    <p>Dial is the first industry profile of Organization-as-Code, a developer ecosystem for TMF Open Digital Architecture. It turns TMF
-        specifications (TMFC components, eTOM processes, Open APIs, the SID model) into
-        first-class developer constructs, so conformance is checked while you write code, not
-        discovered in integration testing or certification.</p>
+    <p>Dial explores which requirements of TM Forum Open Digital Architecture can be checked while building a telecom component.</p>
 </section>
 
 <section style="margin-bottom: 4rem">
     <h2 class="section-title">The problem</h2>
-    <p>ODA conformance is verified late today. Teams build against a specification document, then
-        spend months in integration and certification finding where the implementation drifted from
-        the standard. Gaps found late are expensive to close and slow to re-verify.</p>
+    <p>A component specification can describe both static properties, such as a name, and behavior that an operator must observe during integration. Each needs its own check.</p>
 </section>
 
 <section style="margin-bottom: 4rem">
-    <h2 class="section-title">How Dial works</h2>
-    <p>Dial makes the specification executable. ODA constructs are typed, spec-aware building blocks
-        in your toolchain. Non-conformant architecture and API violations surface at build time. If a
-        component doesn't conform, it doesn't build, and engineers get that feedback in seconds, in
-        their own environment, instead of weeks later in a certification lab.</p>
+    <h2 class="section-title">What the prototype checks</h2>
+    <p>The prototype checks component identifiers against its catalog. Checking an identifier leaves runtime behavior and cross-vendor interoperability untested.</p>
 </section>
 
 <section style="margin-bottom: 4rem">
     <h2 class="section-title">Who it's for</h2>
-    <p>Communication service providers, BSS/OSS vendors, and system integrators delivering against
-        TM Forum standards: the 186 organisations and 18 CSPs already committed to ODA.</p>
+    <p>We are researching how software teams at operators, suppliers and system integrators check telecom components.</p>
 </section>
 
 <section style="margin-bottom: 4rem">
@@ -48,7 +39,7 @@ status=published
 
 <section style="margin-bottom: 4rem">
     <h2 class="section-title">Status</h2>
-    <p>Prototype complete. Design-partner preview now; public launch late 2026. Inquire at
+    <p>The prototype is internal. We have no public release date. For research inquiries, contact
         <a href="mailto:ping@asymm.systems" class="org-link org-link--inline org-link--internal">ping@asymm.systems</a>.</p>
 </section>
 

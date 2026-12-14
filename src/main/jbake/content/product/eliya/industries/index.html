@@ -90,8 +90,7 @@ status=published
 </table>
 
 <h2>The release ladder</h2>
-<p>Eliya is a phased platform. Every capability below is either shipped, targeted at a
-    <strong>named release</strong>, or demand-gated.</p>
+<p>The published release is 25.0.3. The remaining rows are proposed capabilities with no announced delivery dates.</p>
 <table class="clinical-table">
     <thead>
         <tr>
@@ -103,31 +102,29 @@ status=published
         <tr>
             <td><strong>Shipped (25.0.3)</strong></td>
             <td>Production-readiness defaults behind one flag (<code>-XX:EliyaProfile=Production</code>).
-                Quarterly security refresh within about two weeks of upstream OpenJDK, critical CVEs targeted
-                inside a week, committed through the JDK 25 LTS window (September 2029). Signed releases
-                (Ed25519) with SHA-256 checksums and an SPDX SBOM. <strong>Provable flag provenance</strong>:
+                The 25.0.3 release includes Linux packages, a checksum file and its detached signature. The July and October update targets were missed. See the <a href="/product/eliya/lifecycle.html">release record</a>. <strong>Provable flag provenance</strong>:
                 every value carries its origin, so <code>{default}</code>, <code>{ergonomic}</code> and
                 <code>{command line}</code> are distinguishable, and an auditor can prove where a setting
                 actually came from.</td>
         </tr>
         <tr>
-            <td><strong>25.0.4</strong></td>
+            <td>Planned, date unannounced</td>
             <td><strong>In-process secret redaction</strong> at the serialisation boundary.
-                <strong>FIPS-validated cryptographic module.</strong> CycloneDX SBOM alongside SPDX, plus
+                <strong>Separate Bouncy Castle provider variant (planned).</strong> CycloneDX SBOM alongside SPDX, plus
                 signed SLSA v1.0 build provenance.</td>
         </tr>
         <tr>
-            <td><strong>25.0.5</strong></td>
+            <td>Planned, date unannounced</td>
             <td><strong>Signed attestation of the resolved configuration</strong>: what the process actually
                 resolved to, not what the spec declared.</td>
         </tr>
         <tr>
-            <td><strong>25.0.6</strong></td>
+            <td>Planned, date unannounced</td>
             <td><strong>Hardened TLS that holds</strong>, behind <code>-XX:+UseEliyaSecurityStrict</code>. The
                 default <code>java.security</code> stays bit-identical to upstream.</td>
         </tr>
         <tr>
-            <td><strong>25.0.7</strong></td>
+            <td>Planned, date unannounced</td>
             <td><strong>Runtime security-event stream</strong> and the guarantee it <strong>cannot be
                 silenced</strong> from inside the process. <strong>Audit-stream integrity</strong> sealed at
                 emission. <strong>In-heap secret lifecycle</strong> for the JDK's own key material.
@@ -143,9 +140,7 @@ status=published
         </tr>
     </tbody>
 </table>
-<p style="margin-top: 1rem">Verification is yours to do: every release ships with checksums and a detached
-    signature, so you confirm the download independently. Our builds are reproducible and that is independently
-    verifiable on request.</p>
+<p>The 25.0.3 release includes a checksum file and detached signature. The published release materials do not support an independent rebuild.</p>
 
 <h2>Who this is not for</h2>
 <p>If Temurin or Corretto fits you, stay on them. They are good, they are free, and we will tell you so.</p>

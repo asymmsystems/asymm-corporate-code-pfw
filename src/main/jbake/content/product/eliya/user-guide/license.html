@@ -25,7 +25,7 @@ status=published
     <li>Run Eliya as the JVM for proprietary applications: the Classpath Exception means your
         application does not become GPL by virtue of running on Eliya.</li>
     <li>Redistribute Eliya unchanged.</li>
-    <li>Modify Eliya (source is public); modifications must be redistributed under the same licence
+    <li>Modify Eliya; modifications must be redistributed under the same licence
         if distributed.</li>
 </ul>
 
@@ -43,8 +43,7 @@ status=published
 <ul>
     <li>Include the GPLv2+CE licence text with the distribution.</li>
     <li>Preserve copyright notices.</li>
-    <li>Make the corresponding source code available (typically by pointing to the public Eliya
-        repository).</li>
+    <li>See the source requirements in the <a href="https://github.com/openjdk/jdk/blob/master/LICENSE">license text</a>. The public 25.0.3 release tag contains project documentation. Asymm has yet to publish the matching runtime source and build scripts for that release.</li>
 </ul>
 
 <h4>If you redistribute Eliya binaries (modified)</h4>
@@ -58,15 +57,13 @@ status=published
 <h3>Eliya's contributions to the source</h3>
 <p>Eliya's source patches (the <code>EliyaProfile</code> and <code>EliyaConflictCheck</code> flags
     plus the diagnostic path layout) are licensed under GPLv2+CE, the same licence as the upstream
-    OpenJDK source they sit alongside. Copyright on these patches is held by Asymm Systems
-    (Pvt) Ltd.</p>
+    OpenJDK source they sit alongside. See the copyright notices accompanying the source materials.</p>
 <p>For the precise enumeration of Eliya's source contributions, see
     <a href="/product/eliya/user-guide/diff-from-upstream.html" class="org-link org-link--inline org-link--internal">Differences from upstream</a>.</p>
 
 
 <h3>Trademark</h3>
-<p>"Eliya" and "Eliya JDK" are product names of Asymm Systems (Pvt) Ltd. "Asymm" and the Asymm
-    Systems wordmark are trademarks of Asymm Systems (Pvt) Ltd.</p>
+<p>Asymm Systems uses the product names "Eliya" and "Eliya JDK".</p>
 
 <h4>Permitted uses (no permission required)</h4>
 <ul>
@@ -98,11 +95,7 @@ status=published
 
 
 <h3>Compatibility certification</h3>
-<p>Eliya 25.0.x is built from upstream OpenJDK 25 source. The upstream OpenJDK 25 source
-    passes the Java SE 25 Technology Compatibility Kit (TCK), but TCK conformance is a property
-    of a specific built binary, not of the source code. The Eliya binary is its own build and
-    has not yet been run against the TCK; the Eliya binary's own TCK run, under the OpenJDK
-    Community TCK License Agreement (OCTLA), is planned.</p>
+<p>Asymm has published no Java SE 25 TCK result for the Eliya 25.0.3 binary. Test your application on the exact build before migration.</p>
 
 
 <h3>Bundled components in future releases</h3>
@@ -116,9 +109,7 @@ status=published
 <p>These licences are compatible with redistribution alongside Eliya's GPLv2+CE-licensed JDK. The
     Eliya distribution will include each component's licence text and copyright notices in the
     appropriate directories.</p>
-<p>The planned FIPS-validated variant (<code>eliya-jdk-fips</code>) will bundle a FIPS-validated
-    provider distributed under a separate commercial licence. Customers of the FIPS variant will
-    receive explicit licensing terms covering the bundled FIPS components.</p>
+<p>A separate build using the Bouncy Castle FIPS provider is planned. No release date has been announced. The community release does not include that variant.</p>
 <p>Asymm Forensics and the compliance profile values (both planned) maintain GPLv2+CE for the
     Eliya JDK itself. Commercial components introduced with them (the Asymm Forensics
     commercial layer, compliance-profile maintenance subscriptions) are subject to separate Asymm
@@ -132,9 +123,7 @@ status=published
     the distributed code, but this is doctrinal rather than a contractual guarantee written into
     the licence text. Asymm Systems' contributions to Eliya are distributed under the same
     GPLv2+CE terms as the upstream OpenJDK code they sit alongside.</p>
-<p>Enterprises whose procurement or compliance posture requires explicit patent indemnification
-    beyond what GPLv2+CE provides can contact Asymm Systems to discuss commercial support
-    arrangements that include explicit indemnification terms.</p>
+<p>Eliya is available as a community distribution. Paid support is in preparation. Paid incident response is unavailable and orders are closed. The community distribution includes no commercial indemnity or extended support agreement.</p>
 
 
 <h3>Contributing back to upstream</h3>
