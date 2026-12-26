@@ -1,7 +1,24 @@
 <#-- Home page content: bento product grid + methodology + OSS banner.
      Macros live in /macro/; brand visuals in /partial/brand/. -->
 <#include "/macro/cards.ftl">
-<#include "/macro/release.ftl">
+
+<style>
+    .products-bento .bento-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: clamp(1.5rem, 4vw, 3rem);
+        overflow-wrap: anywhere;
+    }
+    .products-bento .org-cta { margin-top: auto; }
+    .products-bento .product-badge { background-color: #863857; }
+    .products-bento .bento-status { color: #863857; }
+    .products-bento .bento-industries { margin-top: var(--space-md); max-width: none; }
+    @media (max-width: 389px) {
+        .products-bento .stats-grid { column-gap: 1rem; }
+        .products-bento .stat-number { font-size: 11vw; }
+    }
+</style>
 
 <!-- Products: Dial + Eliya bento cards -->
 <section class="products-bento fade-in">
@@ -9,17 +26,17 @@
         <div class="section-intro">
             <span class="section-kicker">Compliance-by-Compilation</span>
             <h2>Fail the build, not the audit.</h2>
-            <p>Compliance and conformance are usually found late, in integration, certification, or an audit. Asymm Systems makes them part of the build: a non-conforming architecture does not ship, because it does not compile.</p>
+            <p>Compliance and conformance problems are often found late, in integration, certification or an audit. We are moving them into the build, where a team can still fix them early.</p>
         </div>
         <div class="bento-grid">
 
             <@renderBentoCard
                 cardClass="bento-dial"
-                badge="ODA-Native"
-                title="Build-Time Compliance Verification"
-                text="The developer ecosystem that understands TMFC components, eTOM processes, and Open APIs natively. Non-compliant architecture and spec violations fail the build, not the integration round."
-                status="Prototype complete. Launching 2026."
-                cta_label="Explore Dial"
+                badge="Telecom"
+                title="The programming language for telecom architecture"
+                text="Dial Lang is designed to make TMFC components, eTOM processes and Open APIs part of the language, so a telecom team finds a broken architecture rule in its own build."
+                status="Prototype stage. Looking for early partners."
+                cta_label="Explore Dial Lang"
                 cta_href="/product/dial.html">
                 <#assign dial_color = "#e6e6e6">
                 <#include "/partial/brand/dial-brand.ftl">
@@ -27,11 +44,10 @@
 
             <@renderBentoCard
                 cardClass="bento-eliya eliya-trigger-parent"
-                badge="Platform Foundation"
-                title="The JDK Built for Telecom"
+                badge="Platform foundation"
+                title="OpenJDK with operational defaults"
                 text="OpenJDK for compliance-conscious industries. Operational-readiness defaults out of the box (heap dump on OOM, NMT, crash log path, JFR one flag away). Diagnostic data stays inside your perimeter. Coming to SDKMAN."
-                install_cmd="sdk install java ${eliyaSdkmanId}"
-                cta_label="Download"
+                cta_label="Explore Eliya"
                 cta_href="/product/eliya.html">
                 <div class="bento-watermark bento-watermark-eliya">
                     <#assign eliya_theme = "watermark">
@@ -42,7 +58,7 @@
             </@renderBentoCard>
         </div>
 
-        <p class="bento-industries">Eliya is tuned for regulated industries:
+        <p class="bento-industries">Eliya is made for regulated industries:
             <a href="/product/eliya/industries/telecom" class="org-link org-link--inline org-link--internal">telecom</a>,
             <a href="/product/eliya/industries/financial-services" class="org-link org-link--inline org-link--internal">financial services</a>,
             <a href="/product/eliya/industries/healthcare" class="org-link org-link--inline org-link--internal">healthcare</a>, and
@@ -50,7 +66,7 @@
 
         <!-- Market context -->
         <div class="market-context">
-            <p>Dial serves the <strong>TMF Open Digital Architecture</strong> ecosystem - the global standard for telecom digital transformation. We started with telecom because that's where we have 15 years of domain expertise. The approach is designed to extend to any industry with formal specifications.</p>
+            <p>We are starting with telecom and the <strong>TM Forum Open Digital Architecture</strong>, because our founder knows the field: about 15 years in software, much of it on telecom systems. The approach is designed to extend to other industries with formal specifications.</p>
 
             <div class="market-image-wrapper">
                 <img src="/images/oda-simplified.png" alt="ODA Simplified Mapping" class="market-img" />
@@ -85,23 +101,23 @@
         <div class="section-intro">
             <span class="section-kicker">The Methodology</span>
             <h2>Rethinking Compliance</h2>
-            <p>We believe true compliance isn't verified manually before deployment - it's enforced automatically during the development process.</p>
+            <p>We believe compliance should be checked while software is being built, not by hand before deployment. This is the path we are building, starting with telecom.</p>
         </div>
         <div class="pipeline-grid">
             <@renderPipelineStep
                 number="01"
-                title="ODA-Native Development"
-                text="Build components using ODA standards as first-class developer constructs in a specification-aware ecosystem." />
+                title="ODA in the language"
+                text="Telecom teams write components with ODA standards as constructs of the language." />
             <div class="pipeline-connector"></div>
             <@renderPipelineStep
                 number="02"
-                title="Build-Time Compliance"
-                text="Shift TMF compliance validation entirely to the left. Violations are caught during the build, not during expensive integration rounds." />
+                title="Checks in the build"
+                text="Our goal is to catch violations in the build, not in expensive integration rounds." />
             <div class="pipeline-connector"></div>
             <@renderPipelineStep
                 number="03"
-                title="Production-Ready Execution"
-                text="Deploy standard, compliant TMF components on Eliya, with operational-readiness and observability defaults built in for demanding production workloads." />
+                title="Defaults at run time"
+                text="Services run on Eliya, with operational-readiness defaults that one flag turns on." />
         </div>
     </div>
 </section>

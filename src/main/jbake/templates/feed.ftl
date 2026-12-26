@@ -7,6 +7,7 @@
     <id>${config.site_host}/</id>
     <updated>${published_date?string("yyyy-MM-dd'T'HH:mm:ss'Z'")}</updated>
 <#list published_posts as post>
+    <#if (post.robots!"")?contains("noindex")><#continue></#if>
     <#assign pl = post.uri><#if pl?ends_with(".html")><#assign pl = pl?substring(0, pl?length - 5)></#if>
     <entry>
         <title>${post.title?xml}</title>
@@ -18,7 +19,7 @@
 </#list>
 <#-- Research / Laboratory articles (undated articles fall back to the build date) -->
 <#list published_content as c>
-    <#if ((c.uri!"")?starts_with("research/")) && (c.type!"") != "survey">
+    <#if ((c.uri!"")?starts_with("research/")) && (c.type!"") != "survey" && !(c.robots!"")?contains("noindex")>
     <#assign cl = c.uri><#if cl?ends_with(".html")><#assign cl = cl?substring(0, cl?length - 5)></#if>
     <entry>
         <title>${c.title?xml}</title>

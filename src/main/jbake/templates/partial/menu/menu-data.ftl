@@ -45,7 +45,7 @@
         "children": [
             { "label": "Eliya",           "href": "/product/eliya.html" },
             { "label": "Jira Governance", "href": "/product/jira-governance.html" },
-            { "label": "Dial",            "href": "/product/dial.html" }
+            { "label": "Dial Lang",       "href": "/product/dial.html" }
         ]
     },
     { "label": "Research",       "href": "/research.html" },

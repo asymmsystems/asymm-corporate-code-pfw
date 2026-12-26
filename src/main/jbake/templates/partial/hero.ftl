@@ -1,7 +1,17 @@
+<style>
+    .hero-content h1 { text-wrap: balance; }
+    .hero-content p { text-wrap: pretty; }
+    .hero-content h1 span, .hero-content p span { display: inline-block; }
+    .hero-cta { align-items: flex-start; }
+    @media (max-width: 768px) {
+        .hero-content h1 { font-size: clamp(1.6rem, 7.7vw, 2.5rem); }
+        .hero-grid { gap: var(--space-lg); }
+    }
+</style>
 <section class="hero">
     <div class="container hero-grid">
         <div class="hero-content fade-in">
-            <div class="nav-brand" style="margin-bottom: 4rem;">
+            <div class="nav-brand" style="margin-bottom: clamp(2rem, 5vw, 4rem);">
                 <#include "/partial/brand/asymm-brand.ftl">
             </div>
             <h1>${content.hero_title}</h1>
