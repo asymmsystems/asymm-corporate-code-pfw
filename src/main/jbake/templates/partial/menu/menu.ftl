@@ -24,7 +24,7 @@
             <img src="/images/product/jira-governance/ledgerseal/icon.png" class="status-icon-img" alt="Jira Governance" /> Jira Governance
         </a>
         <a href="/product/dial.html" class="status-item">
-            <img src="/images/dial-logo-short.png" class="status-icon-img" alt="Dial" /> Dial
+            <img src="/images/dial-logo-short.png" class="status-icon-img" alt="" /> Dial Lang
         </a>
     </div>
     <div class="status-right desktop-only">
@@ -69,7 +69,7 @@
                 <img src="/images/product/jira-governance/ledgerseal/icon.png" class="status-icon-img" style="margin-right: 0.7rem;" alt="Jira Governance" /> Jira Governance
             </a>
             <a href="/product/dial.html" class="drawer-link">
-                <img src="/images/dial-logo-short.png" class="status-icon-img" style="margin-right: 0.7rem;" alt="Dial" /> Dial
+                <img src="/images/dial-logo-short.png" class="status-icon-img" style="margin-right: 0.7rem;" alt="" /> Dial Lang
             </a>
         </div>
         <div class="drawer-section">

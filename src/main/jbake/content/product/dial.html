@@ -48,7 +48,7 @@ status=published
         border-inline-start: 1px solid var(--border-subtle);
         overflow-x: auto;
     }
-    .dial-example pre code {
+    .dial-page pre code {
         display: block;
         tab-size: 4;
         color: var(--text-primary);
@@ -69,13 +69,32 @@ status=published
     .dial-page ol li { padding-left: .35rem; margin-bottom: .6rem; }
     .dial-page ol li:last-child { margin-bottom: 0; }
     .dial-page li::marker { font-weight: 600; color: var(--text-primary); }
-    .dial-page p + h2 { margin-top: 1.5rem; }
+    .dial-page ol + h2 { margin-top: 1.5rem; }
+    .dial-page .partner-link { display: inline-block; margin-top: .8rem; }
+    .dial-workflow pre {
+        margin: .85rem 0 1rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    .dial-workflow pre code { color: var(--process); }
+    #design-partners { scroll-margin-top: 1.5rem; }
+    .dial-page .contact-form { margin: 1.25rem 0 1rem; gap: 1rem; }
+    .dial-page .contact-form .form-submit { margin: 0; }
+    .dial-page .contact-form :focus-visible { outline: 2px solid var(--api); outline-offset: 2px; }
+    .dial-page .inquiry-contact {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 1rem;
+    }
+    @media (max-width: 560px) {
+        .dial-page .inquiry-contact { grid-template-columns: minmax(0, 1fr); }
+    }
     .dial-back { font-size: .9rem; }
     @media (max-width: 880px) {
         .dial-page > section { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
         .dial-page .page-header h1 { font-size: clamp(1.85rem, 8vw, 2.6rem); }
         .dial-example pre { border: 0; padding: 0; }
-        .dial-example pre code { tab-size: 2; font-size: clamp(.78rem, 3.5vw, .95rem); }
+        .dial-page pre code { tab-size: 2; font-size: clamp(.78rem, 3.5vw, .95rem); }
     }
 </style>
 
@@ -84,6 +103,7 @@ status=published
         <span class="section-kicker">Dial Lang</span>
         <h1>The programming language for telecom architecture</h1>
         <p>Write ODA components in telecom terms, and bring conformance into the build.</p>
+        <a href="#design-partners" class="partner-link org-link org-link--internal">Become a design partner</a>
     </header>
 
     <section class="dial-example" id="order-example" aria-labelledby="order-heading">
@@ -135,14 +155,15 @@ status=published
 
     <section class="dial-workflow" aria-labelledby="conformance-heading">
         <div>
-            <h2 id="conformance-heading">What the build should catch</h2>
+            <h2 id="conformance-heading">Caught in the build</h2>
             <p>Suppose the order capture team lists TMF632 under <code>exposes</code>.
                 The declaration now says that the order component provides the Party Management
                 API. If the team discovers the mistake during integration, it has to correct the
                 component and repeat the affected tests.</p>
-            <p>We are building TMFC components, eTOM processes, Open APIs and the SID model into
-                Dial Lang. The compiler is designed to flag the incorrect declaration in your own
-                build, before integration or certification.</p>
+            <p>The prototype compiler already rejects this declaration in your own build,
+                before integration or certification:</p>
+            <pre aria-label="Compiler diagnostic"><code>error: OrderManager.dial:1:0: TMFC002 (Product Order Capture &amp; Validation) cannot expose TMF632.</code></pre>
+            <p>We are building TMFC components, eTOM processes, Open APIs and the SID model into Dial Lang.</p>
             <p>Our goal is that if it compiles, it complies.</p>
         </div>
         <figure>
@@ -195,18 +216,93 @@ status=published
                 <li>Check whether components from different vendors work together, both at build time and at run time.</li>
                 <li>Extend the same approach to financial services, healthcare and government.</li>
             </ol>
-        </div>
-        <div>
             <h2>Runtime</h2>
             <p>Dial Lang targets JDK 25 and above from any vendor. We recommend
                 <a href="/product/eliya.html" class="org-link org-link--inline org-link--internal">Eliya</a>
                 for its operational-readiness defaults. Eliya is optional.</p>
-            <h2 id="design-partners">Build it with us</h2>
-            <p>We are looking for design partners among communication service providers, BSS/OSS
-                vendors and system integrators. If you would like to try Dial Lang with one of
-                your ODA components, write to
-                <a href="mailto:ping@asymm.systems" class="org-link org-link--inline org-link--internal">ping@asymm.systems</a>.</p>
+        </div>
+        <div>
+            <h2 id="design-partners">Become a design partner</h2>
+            <p>We are looking for a small group of communication service providers, BSS/OSS vendors
+                and system integrators to shape Dial Lang around a real ODA case. Tell us what you
+                are building, and we will contact you about an early demonstration.</p>
+
+            <form id="contact-form" method="POST" action="https://formspree.io/f/mkokvabe" class="contact-form"
+                aria-labelledby="design-partners">
+                <input type="hidden" name="_subject" value="Dial Lang inquiry">
+                <div class="inquiry-contact">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" class="form-control" autocomplete="name"
+                            placeholder="Full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Work email</label>
+                        <input type="email" id="email" name="_replyto" class="form-control" autocomplete="email"
+                            placeholder="you@company.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" name="company" class="form-control" autocomplete="organization"
+                        placeholder="Company name" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">What are you building on ODA? (optional)</label>
+                    <textarea id="message" name="message" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="form-submit">
+                    <span class="org-link org-link--internal">Send inquiry</span>
+                </button>
+            </form>
+
+            <div id="contactSuccess" class="form-message success" role="status" tabindex="-1" style="display: none;">
+                <h3>Message Received.</h3>
+                <p>We'll get back to you shortly.</p>
+            </div>
+
+            <div id="contactError" class="form-message error" role="alert" style="display: none;">
+                <h3>Transmission Error.</h3>
+                <p>Please try again or contact <a href="mailto:ping@asymm.systems"
+                        class="org-link org-link--inline org-link--internal">ping@asymm.systems</a> directly.</p>
+            </div>
+            <p>Or write to <a href="mailto:ping@asymm.systems"
+                class="org-link org-link--inline org-link--internal">ping@asymm.systems</a>.</p>
         </div>
     </section>
     <a href="/" class="dial-back org-link org-link--internal org-link--back">back to Asymm</a>
 </div>
+
+<script src="/js/validation.js"></script>
+<script>
+    window.formspree =
+        window.formspree ||
+        function () {
+            (formspree.q = formspree.q || []).push(arguments);
+        };
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+        contactForm.addEventListener("submit", function (ev) {
+            document.getElementById("contactError").style.display = "none";
+            if (!window.validateAsymmForm(contactForm)) {
+                ev.preventDefault();
+                ev.stopImmediatePropagation();
+            }
+        }, true);
+    }
+
+    formspree("initForm", {
+        formElement: "#contact-form",
+        formId: "mkokvabe",
+        onSuccess: function (data) {
+            document.getElementById("contact-form").style.display = "none";
+            const success = document.getElementById("contactSuccess");
+            success.style.display = "block";
+            success.focus();
+        },
+        onError: function (err) {
+            document.getElementById("contactError").style.display = "block";
+        }
+    });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
