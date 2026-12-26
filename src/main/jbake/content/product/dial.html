@@ -1,57 +1,309 @@
-title=Dial
-description=Dial verifies TMF Open Digital Architecture conformance at build time. A developer ecosystem for building ODA components that conform by construction.
+title=Dial Lang
+description=Dial Lang is a programming language for telecom, built around the TM Forum Open Digital Architecture and designed to bring conformance into the build.
 type=page
 status=published
+robots=noindex, nofollow, noarchive, nosnippet
 ~~~~~~
 
-<header class="page-header">
-    <span class="section-kicker">Dial</span>
-    <h1>Dial</h1>
-    <p style="max-width: 60ch">Build ODA components that conform by construction.</p>
-</header>
+<style>
+    .page-body:has(> .dial-page) {
+        margin-top: 0;
+        padding-bottom: 2rem;
+    }
+    .dial-page {
+        --section-gap: clamp(1.75rem, 3vw, 2.75rem);
+        --column-gap: clamp(2rem, 5vw, 5rem);
+        --process: #863857;
+        --api: #195e66;
+    }
+    .dial-page .page-header { margin: 0; }
+    .dial-page .page-header h1 {
+        font-size: clamp(2rem, 3.45vw, 3.1rem);
+        margin-bottom: .8rem;
+        text-wrap: balance;
+    }
+    .dial-page .page-header p { max-width: none; font-size: clamp(1.08rem, 1.5vw, 1.3rem); }
+    .dial-page h2 {
+        margin: 0 0 .8rem;
+        color: var(--text-primary);
+        font: 500 clamp(1.45rem, 2vw, 1.8rem)/1.25 var(--font-display);
+        letter-spacing: var(--t-ls-display);
+    }
+    .dial-page p, .dial-page li { font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
+    .dial-page p { margin: 0; }
+    .dial-page p + p { margin-top: 1rem; }
+    .dial-page .org-link:hover { color: var(--process); border-color: currentColor; }
+    .dial-page a:focus-visible { outline: 2px solid var(--api); outline-offset: 4px; }
+    .dial-page > section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--column-gap);
+        padding-block: var(--section-gap);
+    }
+    .dial-page > section + section { border-top: 1px solid var(--border-subtle); }
+    .dial-page .dial-art { display: block; width: 100%; height: auto; max-width: 36rem; }
+    .dial-example svg { margin-top: 1.5rem; }
+    .dial-example pre {
+        padding-inline-start: clamp(1rem, 3.2vw, 3rem);
+        border-inline-start: 1px solid var(--border-subtle);
+        overflow-x: auto;
+    }
+    .dial-page pre code {
+        display: block;
+        tab-size: 4;
+        color: var(--text-primary);
+        font: 400 clamp(.875rem, 1.16vw, 1rem)/1.55 var(--font-code);
+    }
+    /* The API identifiers and process name use the same ink in the drawing and the listing. */
+    .dial-example .api { color: var(--api); font-weight: 500; }
+    .dial-example .process { color: var(--process); font-weight: 500; }
+    .dial-workflow figure { width: 100%; max-width: 36rem; }
+    .dial-workflow figcaption {
+        margin-top: .7rem;
+        font-size: .9rem;
+        line-height: 1.55;
+        text-wrap: pretty;
+    }
+    .dial-page .dial-plans { align-items: start; }
+    .dial-page ol { margin: 1rem 0 0; padding-left: 1.25rem; }
+    .dial-page ol li { padding-left: .35rem; margin-bottom: .6rem; }
+    .dial-page ol li:last-child { margin-bottom: 0; }
+    .dial-page li::marker { font-weight: 600; color: var(--text-primary); }
+    .dial-page ol + h2 { margin-top: 1.5rem; }
+    .dial-page .partner-link { display: inline-block; margin-top: .8rem; }
+    .dial-workflow pre {
+        margin: .85rem 0 1rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    .dial-workflow pre code { color: var(--process); }
+    #early-partners { scroll-margin-top: 1.5rem; }
+    .dial-page .contact-form { margin: 1.25rem 0 1rem; gap: 1rem; }
+    .dial-page .contact-form .form-submit { margin: 0; }
+    .dial-page .contact-form :focus-visible { outline: 2px solid var(--api); outline-offset: 2px; }
+    .dial-page .inquiry-contact {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 1rem;
+    }
+    @media (max-width: 560px) {
+        .dial-page .inquiry-contact { grid-template-columns: minmax(0, 1fr); }
+    }
+    .dial-back { font-size: .9rem; }
+    @media (max-width: 880px) {
+        .dial-page > section { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+        .dial-page .page-header h1 { font-size: clamp(1.85rem, 8vw, 2.6rem); }
+        .dial-example pre { border: 0; padding: 0; }
+        .dial-page pre code { tab-size: 2; font-size: clamp(.78rem, 3.5vw, .95rem); }
+    }
+</style>
 
-<section style="margin-bottom: 4rem">
-    <p>Dial is the first industry profile of Organization-as-Code, a developer ecosystem for TMF Open Digital Architecture. It turns TMF
-        specifications (TMFC components, eTOM processes, Open APIs, the SID model) into
-        first-class developer constructs, so conformance is checked while you write code, not
-        discovered in integration testing or certification.</p>
-</section>
+<div class="dial-page">
+    <header class="page-header">
+        <span class="section-kicker">Dial Lang</span>
+        <h1>The programming language for telecom architecture</h1>
+        <p>Write ODA components in telecom terms, and bring conformance into the build.</p>
+        <a href="#early-partners" class="partner-link org-link org-link--internal">Become an early partner</a>
+    </header>
 
-<section style="margin-bottom: 4rem">
-    <h2 class="section-title">The problem</h2>
-    <p>ODA conformance is verified late today. Teams build against a specification document, then
-        spend months in integration and certification finding where the implementation drifted from
-        the standard. Gaps found late are expensive to close and slow to re-verify.</p>
-</section>
+    <section class="dial-example" id="order-example" aria-labelledby="order-heading">
+        <div>
+            <h2 id="order-heading">Capturing a product order</h2>
+            <p>In the TM Forum Open Digital Architecture (ODA), Product Order Capture and
+                Validation (TMFC002) takes orders through the Product Ordering API (TMF622).</p>
+            <p>In Dial Lang, <code>OrderManager</code> declares the API it provides with
+                <code>exposes</code>. To look up the person placing the order, it needs the Party
+                Management API (TMF632). That dependency goes in <code>requires</code>.</p>
+            <!-- Order capture, adapted from figure 6 of the Dial Lang paper. -->
+            <svg class="dial-art" viewBox="-6 0 555 136" role="img" aria-labelledby="order-title order-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="order-title">Product Order Capture and Validation (TMFC002)</title>
+                <desc id="order-desc">A product order enters through TMF622. The captureOrder process uses TMF632 to look up the party.</desc>
+                <g fill="none" stroke="#536168" stroke-width="1.5">
+                    <path d="M153 32V8h234v24m0 61v32H153V93"/>
+                    <path d="M67 63h122m-10-6 10 6-10 6m172-6h119m-10-6 10 6-10 6"/>
+                    <circle cx="67" cy="63" r="5" fill="#195e66" stroke="none"/>
+                    <circle cx="477" cy="63" r="6" fill="white" stroke="#195e66" stroke-width="2"/>
+                </g>
+                <g text-anchor="middle" font-family="Fira Code, monospace" font-weight="500" font-size="20">
+                    <text x="67" y="44" fill="#195e66">TMF622</text>
+                    <text x="270" y="70" fill="#863857">captureOrder</text>
+                    <text x="477" y="44" fill="#195e66">TMF632</text>
+                </g>
+                <g text-anchor="middle" font-size="17" fill="#354246" font-family="Montserrat, sans-serif">
+                    <text x="67" y="98">Exposed API</text>
+                    <text x="270" y="34">TMFC002</text>
+                    <text x="270" y="101">eTOM process</text>
+                    <text x="477" y="98">Required API</text>
+                </g>
+            </svg>
+        </div>
+        <pre aria-label="Dial Lang order capture example"><code id="order-source">component OrderManager
+	implements TMFC002
+	exposes <span class="api">TMF622</span> {
 
-<section style="margin-bottom: 4rem">
-    <h2 class="section-title">How Dial works</h2>
-    <p>Dial makes the specification executable. ODA constructs are typed, spec-aware building blocks
-        in your toolchain. Non-conformant architecture and API violations surface at build time. If a
-        component doesn't conform, it doesn't build, and engineers get that feedback in seconds, in
-        their own environment, instead of weeks later in a certification lab.</p>
-</section>
+	requires party implements <span class="api">TMF632</span>;
 
-<section style="margin-bottom: 4rem">
-    <h2 class="section-title">Who it's for</h2>
-    <p>Communication service providers, BSS/OSS vendors, and system integrators delivering against
-        TM Forum standards: the 186 organisations and 18 CSPs already committed to ODA.</p>
-</section>
+	etom <span class="process">captureOrder</span>(
+		ProductOrder order
+	) {
+		party.retrieveIndividual(
+			order.getPartyId()
+		);
+	}
+}</code></pre>
+    </section>
 
-<section style="margin-bottom: 4rem">
-    <h2 class="section-title">Runtime</h2>
-    <p>Dial targets JDK 25 and above from any vendor.
-        <a href="/product/eliya.html" class="org-link org-link--inline org-link--internal">Eliya</a>
-        is the recommended runtime for its operational-readiness defaults, but Dial never requires
-        it. No vendor lock-in.</p>
-</section>
+    <section class="dial-workflow" aria-labelledby="conformance-heading">
+        <div>
+            <h2 id="conformance-heading">Caught in the build</h2>
+            <p>Suppose the order capture team lists TMF632 under <code>exposes</code>.
+                The declaration now says that the order component provides the Party Management
+                API. If the team discovers the mistake during integration, it has to correct the
+                component and repeat the affected tests.</p>
+            <p>The prototype compiler already rejects this declaration in your own build,
+                before integration or certification:</p>
+            <pre aria-label="Compiler diagnostic"><code>error: OrderManager.dial:1:0: TMFC002 (Product Order Capture &amp; Validation) cannot expose TMF632.</code></pre>
+            <p>We are building TMFC components, eTOM processes, Open APIs and the SID model into Dial Lang.</p>
+            <p>Our goal is that if it compiles, it complies.</p>
+        </div>
+        <figure>
+            <!-- New party creation, adapted from figure 7 of the Dial Lang paper. -->
+            <svg class="dial-art" viewBox="-2 0 582 260" role="img" aria-labelledby="party-title party-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="party-title">Creating a new party across ODA components</title>
+                <desc id="party-desc">The new party use case, UC-001, involves Party Interaction, Party Management and Order Capture through their standard interfaces.</desc>
+                <defs>
+                    <path id="oda-node" d="M-40 0 -20-34.64H20L40 0 20 34.64H-20Z"/>
+                </defs>
+                <g stroke="#c0c9c9" stroke-width="1.2" fill="white">
+                    <use href="#oda-node" x="225" y="92"/>
+                    <use href="#oda-node" x="225" y="168"/>
+                    <use href="#oda-node" x="357" y="92"/>
+                    <use href="#oda-node" x="357" y="168"/>
+                </g>
+                <g fill="#f8e9ef" stroke="#aa5c7c" stroke-width="1.6">
+                    <use href="#oda-node" x="291" y="54"/>
+                    <use href="#oda-node" x="291" y="130"/>
+                    <use href="#oda-node" x="291" y="206"/>
+                </g>
+                <g fill="none" stroke="#246269" stroke-width="1.8">
+                    <path d="M114 130H291M150 130V66q0-12 12-12h129M150 130v64q0 12 12 12h129"/>
+                    <path d="M291 54h76m-76 76h76m-76 76h76" stroke="#aa5c7c" stroke-width="1.3"/>
+                </g>
+                <g fill="#863857">
+                    <circle cx="291" cy="54" r="5"/><circle cx="291" cy="130" r="5"/><circle cx="291" cy="206" r="5"/>
+                </g>
+                <circle cx="150" cy="130" r="4" fill="#246269"/>
+                <g fill="#1a1c1e" font-family="Proza Libre, sans-serif" font-size="19">
+                    <text x="0" y="116" fill="#195e66" font-size="17" font-family="Fira Code, monospace">UC-001</text>
+                    <text x="0" y="137">New party</text>
+                    <text x="387" y="61">Party Interaction</text>
+                    <text x="387" y="137">Party Management</text>
+                    <text x="387" y="213">Order Capture</text>
+                </g>
+            </svg>
+            <figcaption>When a new customer places an order, 3 components may need to work
+                together. Each can come from a different vendor.</figcaption>
+        </figure>
+    </section>
 
-<section style="margin-bottom: 4rem">
-    <h2 class="section-title">Status</h2>
-    <p>Prototype complete. Design-partner preview now; public launch late 2026. Inquire at
-        <a href="mailto:ping@asymm.systems" class="org-link org-link--inline org-link--internal">ping@asymm.systems</a>.</p>
-</section>
+    <section class="dial-plans" aria-labelledby="roadmap-heading">
+        <div class="dial-roadmap">
+            <h2 id="roadmap-heading">Roadmap</h2>
+            <p>Dial Lang is at the prototype stage.</p>
+            <ol>
+                <li>Support the published ODA components and Open APIs in the toolchain.</li>
+                <li>Run conformance checks in your build pipeline, starting with a beta for early partners.</li>
+                <li>Check whether components from different vendors work together, both at build time and at run time.</li>
+                <li>Extend the same approach to financial services, healthcare and government.</li>
+            </ol>
+            <h2>Runtime</h2>
+            <p>Dial Lang targets JDK 25 and above from any vendor. We recommend
+                <a href="/product/eliya.html" class="org-link org-link--inline org-link--internal">Eliya</a>
+                for its operational-readiness defaults. Eliya is optional.</p>
+        </div>
+        <div>
+            <h2 id="early-partners">Become an early partner</h2>
+            <p>We are looking for a small group of communication service providers, BSS/OSS vendors
+                and system integrators to shape Dial Lang around a real ODA case. Tell us what you
+                are building, and we will contact you about an early demonstration.</p>
 
-<div style="margin-top: 5rem; text-align: center">
-    <a href="/" class="org-link org-link--internal org-link--back">back to Asymm</a>
+            <form id="contact-form" method="POST" action="https://formspree.io/f/mkokvabe" class="contact-form"
+                aria-labelledby="early-partners">
+                <input type="hidden" name="_subject" value="Dial Lang inquiry">
+                <div class="inquiry-contact">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" class="form-control" autocomplete="name"
+                            placeholder="Full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Work email</label>
+                        <input type="email" id="email" name="_replyto" class="form-control" autocomplete="email"
+                            placeholder="you@company.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" name="company" class="form-control" autocomplete="organization"
+                        placeholder="Company name" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">What are you building on ODA? (optional)</label>
+                    <textarea id="message" name="message" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="form-submit">
+                    <span class="org-link org-link--internal">Send inquiry</span>
+                </button>
+            </form>
+
+            <div id="contactSuccess" class="form-message success" role="status" tabindex="-1" style="display: none;">
+                <h3>Message Received.</h3>
+                <p>We'll get back to you shortly.</p>
+            </div>
+
+            <div id="contactError" class="form-message error" role="alert" style="display: none;">
+                <h3>Transmission Error.</h3>
+                <p>Please try again or contact <a href="mailto:ping@asymm.systems"
+                        class="org-link org-link--inline org-link--internal">ping@asymm.systems</a> directly.</p>
+            </div>
+            <p>Or write to <a href="mailto:ping@asymm.systems"
+                class="org-link org-link--inline org-link--internal">ping@asymm.systems</a>.</p>
+        </div>
+    </section>
+    <a href="/" class="dial-back org-link org-link--internal org-link--back">back to Asymm</a>
 </div>
+
+<script src="/js/validation.js"></script>
+<script>
+    window.formspree =
+        window.formspree ||
+        function () {
+            (formspree.q = formspree.q || []).push(arguments);
+        };
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+        contactForm.addEventListener("submit", function (ev) {
+            document.getElementById("contactError").style.display = "none";
+            if (!window.validateAsymmForm(contactForm)) {
+                ev.preventDefault();
+                ev.stopImmediatePropagation();
+            }
+        }, true);
+    }
+
+    formspree("initForm", {
+        formElement: "#contact-form",
+        formId: "mkokvabe",
+        onSuccess: function (data) {
+            document.getElementById("contact-form").style.display = "none";
+            const success = document.getElementById("contactSuccess");
+            success.style.display = "block";
+            success.focus();
+        },
+        onError: function (err) {
+            document.getElementById("contactError").style.display = "block";
+        }
+    });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>

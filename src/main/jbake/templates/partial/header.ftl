@@ -6,10 +6,11 @@
   Front-matter knobs (all optional):
     seo_title   complete <title> override (else "${title} - Asymm Systems")
     description per-page meta + og + twitter description
+    robots      optional directives for crawlers
     og_image    filename under /images/ for the social card (else og-image.png)
     og_type     open-graph type override (else "article" for posts, "website")
 -->
-<#assign siteDefaultDesc = "Asymm Systems builds Organization-as-Code: verify conformance to industry specifications at build time, not after deployment. Compliance-by-Compilation.">
+<#assign siteDefaultDesc = "Asymm Systems is building Organization-as-Code: conformance to industry specifications, checked at build time instead of after deployment.">
 <#if (content.seo_title)??>
   <#assign metaTitle = content.seo_title>
 <#elseif (content.title)??>
@@ -53,6 +54,9 @@
 <title>${metaTitle?xml}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="${metaDescription?xml}">
+<#if (content.robots)?has_content>
+<meta name="robots" content="${content.robots?xml}">
+</#if>
 <link rel="canonical" href="${canonicalUrl}">
 <link rel="alternate" type="application/atom+xml" title="Asymm Systems" href="${config.site_host}/feed.xml">
 <meta name="theme-color" content="#5295A3">
@@ -77,4 +81,6 @@
 <meta name="twitter:description" content="${metaDescription?xml}">
 <meta name="twitter:image" content="${ogImage}">
 
-<#include "/partial/seo/jsonld.ftl">
+<#if !(content.robots!"")?contains("noindex")>
+  <#include "/partial/seo/jsonld.ftl">
+</#if>
