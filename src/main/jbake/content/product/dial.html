@@ -72,12 +72,6 @@ robots=noindex, nofollow, noarchive, nosnippet
     .dial-page li::marker { font-weight: 600; color: var(--text-primary); }
     .dial-page ol + h2 { margin-top: 1.5rem; }
     .dial-page .partner-link { display: inline-block; margin-top: .8rem; }
-    .dial-workflow pre {
-        margin: .85rem 0 1rem;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-    }
-    .dial-workflow pre code { color: var(--process); }
     #early-partners { scroll-margin-top: 1.5rem; }
     .dial-page .contact-form { margin: 1.25rem 0 1rem; gap: 1rem; }
     .dial-page .contact-form .form-submit { margin: 0; }
@@ -156,16 +150,12 @@ robots=noindex, nofollow, noarchive, nosnippet
 
     <section class="dial-workflow" aria-labelledby="conformance-heading">
         <div>
-            <h2 id="conformance-heading">Caught in the build</h2>
-            <p>Suppose the order capture team lists TMF632 under <code>exposes</code>.
-                The declaration now says that the order component provides the Party Management
-                API. If the team discovers the mistake during integration, it has to correct the
-                component and repeat the affected tests.</p>
-            <p>The prototype compiler already rejects this declaration in your own build,
-                before integration or certification:</p>
-            <pre aria-label="Compiler diagnostic"><code>error: OrderManager.dial:1:0: TMFC002 (Product Order Capture &amp; Validation) cannot expose TMF632.</code></pre>
-            <p>We are building TMFC components, eTOM processes, Open APIs and the SID model into Dial Lang.</p>
-            <p>Our goal is that if it compiles, it complies.</p>
+            <h2 id="conformance-heading">What the compiler checks</h2>
+            <p>The Dial Lang prototype checks your <code>exposes</code> and <code>requires</code>
+                declarations against the ODA specification for your component.</p>
+            <p>If a declaration breaks a rule, the build fails with an error that names the
+                component and the API. Each team can run these checks in its own build while
+                the other components are still in development.</p>
         </div>
         <figure>
             <!-- New party creation, adapted from figure 7 of the Dial Lang paper. -->
@@ -224,9 +214,8 @@ robots=noindex, nofollow, noarchive, nosnippet
         </div>
         <div>
             <h2 id="early-partners">Become an early partner</h2>
-            <p>We are looking for a small group of communication service providers, BSS/OSS vendors
-                and system integrators to shape Dial Lang around a real ODA case. Tell us what you
-                are building, and we will contact you about an early demonstration.</p>
+            <p>Which ODA rules does your team still check by hand? We’d like to work with
+                you to turn those rules into compiler checks.</p>
 
             <form id="contact-form" method="POST" action="https://formspree.io/f/mkokvabe" class="contact-form"
                 aria-labelledby="early-partners">
