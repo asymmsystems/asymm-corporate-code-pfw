@@ -1,54 +1,67 @@
-title=Dial
-description=Dial verifies TMF Open Digital Architecture conformance at build time. A developer ecosystem for building ODA components that conform by construction.
+title=Dial Lang
+description=Dial Lang is a programming language for telecom, built around the TM Forum Open Digital Architecture and designed to bring conformance into the build.
 type=page
 status=published
 ~~~~~~
 
 <header class="page-header">
-    <span class="section-kicker">Dial</span>
-    <h1>Dial</h1>
-    <p style="max-width: 60ch">Build ODA components that conform by construction.</p>
+    <span class="section-kicker">Dial Lang</span>
+    <h1>The programming language for telecom architecture</h1>
+    <p style="max-width: 60ch">Write ODA components in telecom terms, and bring conformance into the build.</p>
 </header>
 
 <section style="margin-bottom: 4rem">
-    <p>Dial is the first industry profile of Organization-as-Code, a developer ecosystem for TMF Open Digital Architecture. It turns TMF
-        specifications (TMFC components, eTOM processes, Open APIs, the SID model) into
-        first-class developer constructs, so conformance is checked while you write code, not
-        discovered in integration testing or certification.</p>
+    <p>Dial Lang brings the TM Forum Open Digital Architecture (ODA) into a programming language. It
+        is designed to make TMFC components, eTOM processes, Open APIs and the SID model part of the
+        language itself, so your team writes telecom software in telecom terms.</p>
 </section>
 
 <section style="margin-bottom: 4rem">
     <h2 class="section-title">The problem</h2>
     <p>ODA conformance is verified late today. Teams build against a specification document, then
-        spend months in integration and certification finding where the implementation drifted from
-        the standard. Gaps found late are expensive to close and slow to re-verify.</p>
+        find in integration and certification where the implementation drifted from the standard. Gaps
+        found late are expensive to close and slow to re-verify.</p>
 </section>
 
 <section style="margin-bottom: 4rem">
-    <h2 class="section-title">How Dial works</h2>
-    <p>Dial makes the specification executable. ODA constructs are typed, spec-aware building blocks
-        in your toolchain. Non-conformant architecture and API violations surface at build time. If a
-        component doesn't conform, it doesn't build, and engineers get that feedback in seconds, in
-        their own environment, instead of weeks later in a certification lab.</p>
+    <h2 class="section-title">The Dial Lang approach</h2>
+    <p>We are putting the standard where the work happens: in the code. The compiler is designed to
+        understand ODA and to flag a broken architecture rule while you build, in your own
+        environment, long before a certification lab sees it. Our goal: if it compiles, it complies.</p>
 </section>
 
 <section style="margin-bottom: 4rem">
     <h2 class="section-title">Who it's for</h2>
-    <p>Communication service providers, BSS/OSS vendors, and system integrators delivering against
-        TM Forum standards: the 186 organisations and 18 CSPs already committed to ODA.</p>
+    <p>Communication service providers, BSS/OSS vendors and system integrators that deliver against
+        TM Forum standards.</p>
+</section>
+
+<section style="margin-bottom: 4rem">
+    <h2 class="section-title">Roadmap</h2>
+    <p>Dial Lang is at the prototype stage. This is where we are taking it:</p>
+    <ol style="line-height: 1.9; margin-top: 1rem">
+        <li><strong>ODA in the language.</strong> The published ODA components and Open APIs, supported in
+            the toolchain.</li>
+        <li><strong>Conformance in your pipeline.</strong> Checks that run in your own build, with a beta
+            for design partners.</li>
+        <li><strong>Across vendors.</strong> Checks that components from different vendors fit together,
+            in the build and at run time.</li>
+        <li><strong>Beyond telecom.</strong> The same approach for financial services, healthcare and
+            government.</li>
+    </ol>
 </section>
 
 <section style="margin-bottom: 4rem">
     <h2 class="section-title">Runtime</h2>
-    <p>Dial targets JDK 25 and above from any vendor.
+    <p>Dial Lang targets JDK 25 and above from any vendor.
         <a href="/product/eliya.html" class="org-link org-link--inline org-link--internal">Eliya</a>
-        is the recommended runtime for its operational-readiness defaults, but Dial never requires
-        it. No vendor lock-in.</p>
+        is the recommended runtime for its operational-readiness defaults, but Dial Lang never
+        requires it. No vendor lock-in.</p>
 </section>
 
 <section style="margin-bottom: 4rem">
-    <h2 class="section-title">Status</h2>
-    <p>Prototype complete. Design-partner preview now; public launch late 2026. Inquire at
+    <h2 class="section-title">Build it with us</h2>
+    <p>We are looking for design partners who build on ODA. Write to
         <a href="mailto:ping@asymm.systems" class="org-link org-link--inline org-link--internal">ping@asymm.systems</a>.</p>
 </section>
 
