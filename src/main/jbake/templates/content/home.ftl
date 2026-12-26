@@ -14,7 +14,10 @@
     .products-bento .product-badge { background-color: #863857; }
     .products-bento .bento-status { color: #863857; }
     .products-bento .bento-industries { margin-top: var(--space-md); max-width: none; }
-    .products-bento .market-image-wrapper { margin-bottom: 0; }
+    @media (max-width: 389px) {
+        .products-bento .stats-grid { column-gap: 1rem; }
+        .products-bento .stat-number { font-size: 11vw; }
+    }
 </style>
 
 <!-- Products: Dial + Eliya bento cards -->
@@ -32,7 +35,7 @@
                 badge="Telecom"
                 title="The programming language for telecom architecture"
                 text="Dial Lang is designed to make TMFC components, eTOM processes and Open APIs part of the language, so a telecom team finds a broken architecture rule in its own build."
-                status="Prototype stage. Looking for design partners."
+                status="Prototype stage. Looking for early partners."
                 cta_label="Explore Dial Lang"
                 cta_href="/product/dial.html">
                 <#assign dial_color = "#e6e6e6">
@@ -43,7 +46,7 @@
                 cardClass="bento-eliya eliya-trigger-parent"
                 badge="Platform foundation"
                 title="OpenJDK with operational defaults"
-                text="An OpenJDK LTS build for compliance-conscious industries. One flag turns on a heap dump on OutOfMemoryError, native memory tracking and a predictable crash-log path. Diagnostic data stays inside your perimeter."
+                text="OpenJDK for compliance-conscious industries. Operational-readiness defaults out of the box (heap dump on OOM, NMT, crash log path, JFR one flag away). Diagnostic data stays inside your perimeter. Coming to SDKMAN."
                 cta_label="Explore Eliya"
                 cta_href="/product/eliya.html">
                 <div class="bento-watermark bento-watermark-eliya">
@@ -68,6 +71,26 @@
             <div class="market-image-wrapper">
                 <img src="/images/oda-simplified.png" alt="ODA Simplified Mapping" class="market-img" />
             </div>
+
+            <div class="stats-grid stats-grid--inline">
+                <div class="stat-item">
+                    <span class="stat-number">186</span>
+                    <span class="stat-label">ODA Signatories</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">18</span>
+                    <span class="stat-label">CSPs on ODA</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2B+</span>
+                    <span class="stat-label">Subscribers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1,700+</span>
+                    <span class="stat-label">API Deployments</span>
+                </div>
+            </div>
+            <p class="stats-source">Source: <a href="https://www.tmforum.org/oda" target="_blank" rel="noopener" class="org-link org-link--inline org-link--external">TM Forum</a></p>
         </div>
     </div>
 </section>

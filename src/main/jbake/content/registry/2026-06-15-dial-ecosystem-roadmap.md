@@ -16,6 +16,6 @@ Conforming a component to TM Forum standards is still a manual, after-the-fact e
 Dial Lang is designed to turn the ODA specifications (TMF Open APIs, the SID, eTOM) into language constructs, and to check them at build time. Our goal: if it compiles, it complies. A gap then shows up in your build, not in an integration report three sprints later.
 
 ### Where we're headed
-Dial Lang is at the prototype stage. Next on the roadmap: the published ODA components and Open APIs in the toolchain, checks that run in your own pipeline, and checks across vendors. We are looking for design partners to test it against real ODA workloads.
+Dial Lang is at the prototype stage. Next on the roadmap: the published ODA components and Open APIs in the toolchain, checks that run in your own pipeline, and checks across vendors. We are looking for early partners to test it against real ODA workloads.
 
-<a href="/about.html#contact" class="org-link org-link--inline org-link--internal">Become a design partner</a>
+<a href="/about.html#contact" class="org-link org-link--inline org-link--internal">Become an early partner</a>
