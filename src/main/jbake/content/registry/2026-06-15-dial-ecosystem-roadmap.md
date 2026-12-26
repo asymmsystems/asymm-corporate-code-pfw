@@ -2,6 +2,7 @@ title=Dial Lang: A Roadmap for ODA Conformance
 date=2026-06-15
 type=post
 status=published
+robots=noindex, nofollow, noarchive, nosnippet
 kicker=Technical Brief
 description=Dial Lang brings the TM Forum Open Digital Architecture into a programming language. The problem, our approach, and where we're headed.
 ~~~~~~
