@@ -43,7 +43,7 @@
                 cardClass="bento-eliya eliya-trigger-parent"
                 badge="Platform foundation"
                 title="OpenJDK with operational defaults"
-                text="An OpenJDK 25 LTS build for compliance-conscious industries. One flag turns on a heap dump on OutOfMemoryError, native memory tracking and a predictable crash-log path. Diagnostic data stays inside your perimeter."
+                text="An OpenJDK LTS build for compliance-conscious industries. One flag turns on a heap dump on OutOfMemoryError, native memory tracking and a predictable crash-log path. Diagnostic data stays inside your perimeter."
                 cta_label="Explore Eliya"
                 cta_href="/product/eliya.html">
                 <div class="bento-watermark bento-watermark-eliya">

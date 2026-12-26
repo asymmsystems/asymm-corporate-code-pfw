@@ -29,7 +29,7 @@
   "legalName": "Asymm (Pvt) Ltd",
   "url": "${config.site_host}/",
   "logo": "${config.site_host}/images/asymm-mark.png",
-  "description": "Asymm Systems publishes Eliya, an OpenJDK 25 LTS distribution for compliance-conscious industries. Its goal is Organization-as-Code: compliance, governance, operational and functional architecture written as code and checked in the build. The company calls the approach Compliance-by-Compilation.",
+  "description": "Asymm Systems publishes Eliya, an OpenJDK LTS distribution for compliance-conscious industries. Its goal is Organization-as-Code: compliance, governance, operational and functional architecture written as code and checked in the build. The company calls the approach Compliance-by-Compilation.",
   "slogan": "Compliance by Compilation",
   "knowsAbout": [
     "Organization-as-Code",

@@ -18,12 +18,11 @@
             <p>${content.hero_text}</p>
             <div class="hero-cta">
                 <a href="/product/eliya.html" class="org-link org-cta org-link--internal">Explore Eliya JDK</a>
-                <a href="/product/dial.html" class="org-link org-cta org-link--internal">See Dial Lang</a>
+                <a href="/product/dial.html" class="org-link org-cta org-link--internal">Learn about Dial</a>
             </div>
         </div>
         <div class="hero-visual">
-            <img src="${content.hero_image}" width="620" height="340"
-                alt="Organization-as-Code with Dial Lang for telecom architecture and Eliya as the runtime.">
+            <img src="${content.hero_image}" alt="Asymm & Dial Ecosystem">
         </div>
     </div>
 </section>
